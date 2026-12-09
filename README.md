@@ -17,7 +17,7 @@ Open `index.html` in a browser, or serve this directory with a local static serv
 
 The course handout and AI conversation are not part of the public site. The conversation is a separate course submission.
 
-The three project images are AI-generated illustrations, not photographs of Team 20’s work. The Projects banner is an original AI-generated illustration of a desert town at night. The video links point to the actual projects. The home-page portrait is my own photo.
+The three project images are AI-generated illustrations, not photographs of Team 20’s work. The video links point to the actual projects. The home-page portrait is my own photo.
 
 On the About page, scrolling drives Lightning McQueen past three Home Lab checkpoints. The road continues past the third stop to the home-server plan. With reduced motion or JavaScript disabled, the checkpoints and the plan are readable in order without the animated drive.
 
