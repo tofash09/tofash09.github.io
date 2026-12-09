@@ -35,7 +35,7 @@
     const previous = localLink || navigationType === 'back_forward' ? last?.current ?? referrer : referrer;
     root.dataset.pageMotion = previous < 0 || previous === current
       ? 'up'
-      : previous < current ? 'right' : 'left';
+      : previous < current ? 'left' : 'right';
     saveNavigation({ current });
   }
 
