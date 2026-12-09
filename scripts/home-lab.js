@@ -12,8 +12,14 @@ const skipDrive = lab.querySelector('[data-skip-drive]');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const spriteLastFrame = 11;
 const scrollPerTrackPixel = 1.8;
+const directionThreshold = 2;
+const turnRate = Math.PI / 270;
 let geometry;
 let frame;
+let direction = 1;
+let directionAnchor;
+let heading;
+let lastDriveTime;
 
 function curve(from, to) {
   const middle = (from.y + to.y) / 2;
@@ -62,6 +68,7 @@ function buildCourse() {
     windowHeight: viewport.clientHeight,
     maximumCamera: Math.max(0, bounds.height - viewport.clientHeight),
   };
+  directionAnchor = undefined;
   scheduleDrive();
 }
 
@@ -69,23 +76,47 @@ function runwayStart() {
   return runway.getBoundingClientRect().top + window.scrollY - geometry.stickyTop;
 }
 
-function updateSprite(distance, point) {
+function updateDirection(distance) {
+  directionAnchor ??= distance;
+  const advance = (distance - directionAnchor) * direction;
+  if (advance < -directionThreshold) {
+    direction = -direction;
+    directionAnchor = distance;
+  } else if (advance > 0) {
+    directionAnchor = distance;
+  }
+}
+
+function updateSprite(distance, point, elapsed) {
+  updateDirection(distance);
   const ahead = drivePath.getPointAtLength(Math.min(geometry.length, distance + 4));
   const behind = drivePath.getPointAtLength(Math.max(0, distance - 4));
   // The sheet runs from rear view, through right-facing poses, to front view.
-  const angle = Math.atan2(ahead.x - behind.x, behind.y - ahead.y);
-  const pose = Math.round(Math.abs(angle) * spriteLastFrame / Math.PI);
-  const facing = angle < 0 && pose > 0 && pose < spriteLastFrame ? -1 : 1;
+  const targetHeading = Math.atan2((ahead.x - behind.x) * direction, (behind.y - ahead.y) * direction);
+  heading ??= targetHeading;
+  const delta = targetHeading - heading;
+  const shortestTurn = Math.atan2(Math.sin(delta), Math.cos(delta));
+  const turnStep = turnRate * elapsed;
+  const turning = Math.abs(shortestTurn) > turnStep;
+  heading = turning ? heading + Math.sign(shortestTurn) * turnStep : targetHeading;
+
+  const visibleHeading = Math.atan2(Math.sin(heading), Math.cos(heading));
+  const pose = Math.round(Math.abs(visibleHeading) * spriteLastFrame / Math.PI);
+  const facing = visibleHeading < 0 && pose > 0 && pose < spriteLastFrame ? -1 : 1;
 
   car.style.transform = `translate(${point.x}px, ${point.y}px) translate(-50%, -50%)`;
   car.style.setProperty('--car-frame', pose);
   car.style.setProperty('--car-facing', facing);
+  return turning;
 }
 
-function drive() {
+function drive(now) {
   frame = undefined;
   if (!geometry || reducedMotion.matches) return;
 
+  // Limit the first animation step after idle time or a restored tab.
+  const elapsed = Math.min(24, now - (lastDriveTime ?? now));
+  lastDriveTime = now;
   const travelled = Math.max(0, window.scrollY - runwayStart());
   const finished = travelled >= geometry.travel - 1;
   const distance = (finished ? 1 : travelled / geometry.travel) * geometry.length;
@@ -93,11 +124,12 @@ function drive() {
   const camera = Math.min(geometry.maximumCamera, Math.max(0, point.y - geometry.windowHeight * 0.46));
 
   route.style.transform = `translateY(${-camera}px)`;
-  updateSprite(distance, point);
+  const turning = updateSprite(distance, point, elapsed);
   for (const [index, station] of stations.entries()) {
     if (distance + 1 >= geometry.checkpoints[index]) station.classList.add('has-arrived');
   }
   if (finished) reward.classList.add('has-arrived');
+  if (turning) scheduleDrive();
 }
 
 function scheduleDrive() {
@@ -138,11 +170,26 @@ function followPitStopLink() {
   if (location.hash === skipDrive.hash) goToPitStop();
 }
 
+function restoreDrive(event) {
+  if (event.persisted) {
+    directionAnchor = undefined;
+    lastDriveTime = undefined;
+    scheduleDrive();
+  }
+  followPitStopLink();
+}
+
 const resize = new ResizeObserver(buildCourse);
 function syncMotion() {
   lab.classList.toggle('is-driving', !reducedMotion.matches);
   if (reducedMotion.matches) {
     resize.disconnect();
+    if (frame !== undefined) cancelAnimationFrame(frame);
+    frame = undefined;
+    geometry = undefined;
+    direction = 1;
+    heading = undefined;
+    lastDriveTime = undefined;
     route.style.removeProperty('transform');
     return;
   }
@@ -155,7 +202,7 @@ function syncMotion() {
 
 window.addEventListener('scroll', scheduleDrive, { passive: true });
 window.addEventListener('resize', scheduleDrive);
-window.addEventListener('pageshow', followPitStopLink);
+window.addEventListener('pageshow', restoreDrive);
 window.addEventListener('hashchange', followPitStopLink);
 reducedMotion.addEventListener('change', syncMotion);
 syncMotion();
