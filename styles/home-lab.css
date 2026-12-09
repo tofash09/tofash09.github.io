@@ -1,136 +1,282 @@
-.lab-jump:not([hidden]) {
+.lab-jump {
   display: inline-block;
   margin-top: 0.85rem;
 }
 
 .lab {
-  margin-top: clamp(2rem, 5vw, 4rem);
-  padding: clamp(1.25rem, 4vw, 3rem);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: radial-gradient(ellipse at 96% 5%, #4b3828, transparent 72%), var(--surface);
+  margin-top: clamp(3rem, 7vw, 6rem);
   scroll-margin-top: 1rem;
 }
 
 .lab__header {
   display: flex;
-  align-items: start;
+  flex-wrap: wrap;
+  align-items: end;
   justify-content: space-between;
-  gap: 0.75rem 1rem;
+  gap: 0.9rem 1rem;
+  margin-bottom: 1.3rem;
 }
 
 .lab__header h2 {
-  font-size: clamp(2.2rem, 5.5vw, 4.5rem);
-  letter-spacing: -0.07em;
+  font-size: clamp(2.8rem, 7vw, 5.5rem);
+  letter-spacing: -0.025em;
 }
 
-.lab__header p, .lab__detail p, .lab__reward p:not(.eyebrow) {
-  max-width: 58ch;
-  margin-top: 0.65rem;
+.lab__drive-hint {
+  display: none;
+  max-width: 44ch;
+  margin-top: 0.5rem;
   color: var(--muted);
 }
 
-.lab__reset { flex-shrink: 0; }
-.lab__reset:not(:disabled), .lab-module { cursor: pointer; }
-.lab__reset:disabled { opacity: 0.5; }
-.lab__reset:disabled:hover { background: #fff1b608; }
+.lab__header .text-link { font-size: 0.9rem; }
+.lab.is-driving .lab__drive-hint { display: block; }
 
-.lab__progress { margin-block: 1.4rem 1rem; }
-
-.lab__progress progress {
-  display: block;
-  width: 100%;
-  height: 0.48rem;
-  overflow: hidden;
-  border: 0;
-  border-radius: 999px;
-  color: var(--accent);
-  background: #5a4936;
-  accent-color: var(--accent);
+.lab__route {
+  --station-lane: clamp(3.9rem, 23%, 15rem);
+  --exit-lane: clamp(3rem, 9%, 5.25rem);
+  --road-width: clamp(1.45rem, 3vw, 2.55rem);
+  position: relative;
+  isolation: isolate;
 }
 
-.lab__progress progress::-webkit-progress-bar { background: #5a4936; }
-.lab__progress progress::-webkit-progress-value { background: var(--accent); }
-.lab__progress progress::-moz-progress-bar { background: var(--accent); }
-.lab__progress p { margin-top: 0.5rem; color: var(--muted); font-size: 0.875rem; font-weight: 800; }
+.lab__course {
+  padding: clamp(0.7rem, 2.4vw, 1.8rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: radial-gradient(ellipse at 14% 38%, #4b3828, transparent 65%), var(--surface);
+}
 
-.lab__modules {
+.lab__stations { display: grid; gap: 0.75rem; margin: 0; padding: 0; }
+.lab__station {
+  --pin-offset: 0.35;
+  position: relative;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.75rem;
-}
-
-.lab-module {
-  display: grid;
-  gap: 0.4rem;
-  justify-items: start;
-  min-width: 0;
-  min-height: 5.25rem;
-  padding: 0.9rem 1rem;
-  border: 1px solid #77624a;
-  border-radius: 1rem;
-  color: var(--ink);
-  background: var(--surface);
-  font: inherit;
-  text-align: left;
-}
-
-.lab-module:hover, .lab-module[aria-expanded="true"] {
-  border-color: #dfbf84;
-  background: var(--surface-raised);
-}
-
-.lab-module__title {
-  font-family: var(--display);
-  font-size: clamp(1.05rem, 2.4vw, 1.35rem);
-  font-weight: 700;
-  line-height: 1.2;
-}
-
-.lab-module__state {
-  display: inline-flex;
   align-items: center;
-  gap: 0.38rem;
-  color: var(--muted);
-  font-size: 0.83rem;
+  list-style: none;
 }
+.lab__station:nth-child(2) { --pin-offset: 0.64; }
+.lab__station:nth-child(3) { --pin-offset: 0.38; }
 
-.lab-module__state::before {
-  width: 0.42rem;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: #bba686;
-  content: '';
-}
-
-.lab-module.is-online .lab-module__state { color: var(--accent); }
-.lab-module.is-online .lab-module__state::before { background: var(--accent); }
-
-.lab__detail, .lab__reward {
-  margin-top: 1rem;
-}
-
-.lab__panel-content {
-  padding: clamp(1rem, 3vw, 1.5rem);
+.lab__card {
+  position: relative;
+  z-index: 2;
+  padding: clamp(0.95rem, 3vw, 2.15rem);
   border: 1px solid var(--line);
   border-radius: 1rem;
   background: var(--bg);
 }
 
-.lab__detail h3, .lab__reward h3 { font-size: clamp(1.35rem, 3vw, 1.9rem); letter-spacing: -0.04em; }
-.lab__detail .text-link { display: inline-block; margin-top: 0.65rem; }
+.lab__card h3 {
+  font-size: clamp(1.5rem, 4vw, 2.55rem);
+  letter-spacing: -0.015em;
+}
+
+.lab__card p:not(.eyebrow) {
+  max-width: 58ch;
+  margin-top: 0.55rem;
+  color: var(--muted);
+}
+
+.lab__card .text-link { display: inline-block; margin-block-start: 0.65rem; }
+
 .lab__reward {
   --muted: var(--accent-muted);
+  margin-top: 1.1rem;
   color: var(--accent-ink);
+  position: relative;
+  scroll-margin-top: 1rem;
 }
-.lab__reward .lab__panel-content {
-  background: var(--accent);
-}
+
+.lab__reward .lab__card { background: var(--accent); }
 .lab__reward .eyebrow { color: var(--accent-muted); }
 .lab__reward h3 { margin-top: 0.4rem; }
 
-@media (max-width: 36rem) {
-  .lab__header { flex-wrap: wrap; }
-  .lab__modules { grid-template-columns: minmax(0, 1fr); }
-  .lab-module { min-height: 3.4rem; grid-template-columns: 1fr auto; align-items: center; }
+.lab__map, .lab__pin, .lab__car,
+.lab__start, .lab__runoff, .lab__exit { display: none; }
+
+.is-driving .lab__station {
+  min-height: clamp(10rem, 26vh, 16rem);
+  padding-inline-start: var(--station-lane);
+}
+
+.is-driving .lab__course { padding-block: 0; }
+.is-driving .lab__reward {
+  margin-top: 0;
+  padding-inline-end: var(--exit-lane);
+}
+
+.is-driving :is(.lab__start, .lab__runoff, .lab__exit) {
+  position: relative;
+  display: block;
+}
+
+.lab__start { height: clamp(3.7rem, 8vw, 6.5rem); }
+.lab__runoff { height: clamp(3.4rem, 6vw, 5rem); }
+.lab__exit { height: clamp(7.5rem, 17vw, 12.5rem); }
+
+.is-driving .lab__map {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.lab__map path { fill: none; stroke-linecap: round; }
+.lab__road-edge {
+  stroke: #77634a;
+  stroke-width: calc(var(--road-width) + 0.25rem);
+}
+.lab__road {
+  stroke: #231e19;
+  stroke-width: var(--road-width);
+}
+.lab__road-center {
+  stroke: #b9a077;
+  stroke-width: 1.5;
+  stroke-dasharray: 7 10;
+}
+.lab__exit-line {
+  stroke: #a9936c;
+  stroke-width: 2;
+  stroke-dasharray: 4 7;
+}
+.lab__map [data-drive-path] { stroke: none; }
+
+.is-driving .lab__pin {
+  position: absolute;
+  top: 45%;
+  left: calc(var(--station-lane) * var(--pin-offset));
+  z-index: 3;
+  display: block;
+  width: 0.85rem;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  background: var(--bg);
+  box-shadow: 0 0 0 3px #231e19;
+}
+
+.lab__station .lab__pin::after {
+  position: absolute;
+  inset: 50% auto auto 100%;
+  width: calc(var(--station-lane) * (1 - var(--pin-offset)) - 0.35rem);
+  height: 1px;
+  border-top: 1px dashed #ac916568;
+  content: '';
+}
+
+.is-driving .lab__pin--start {
+  left: calc(var(--station-lane) * 0.57);
+  width: 1rem;
+  border-radius: 0.24rem;
+  background: repeating-conic-gradient(var(--accent) 0% 25%, var(--bg) 0% 50%) 50% / 0.4rem 0.4rem;
+}
+
+.is-driving [data-road-end] {
+  top: calc(100% - 0.9rem);
+  left: calc(var(--station-lane) * 0.67);
+  border: none;
+  background: none;
+  box-shadow: none;
+}
+
+.is-driving :is([data-side-turn], [data-finish]) { left: calc(100% - var(--exit-lane) * 0.45); }
+.is-driving [data-side-turn] {
+  top: 83%;
+  width: 0;
+  border: none;
+  background: none;
+  box-shadow: none;
+}
+
+.is-driving .lab__pin--finish {
+  top: 52%;
+  width: 1.15rem;
+  border-radius: 0.25rem;
+  background: repeating-conic-gradient(var(--accent) 0% 25%, var(--bg) 0% 50%) 50% / 0.45rem 0.45rem;
+}
+
+.is-driving .lab__car {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 4;
+  display: block;
+  width: clamp(2.25rem, 4.6vw, 3.15rem);
+  aspect-ratio: 2.23;
+  filter: drop-shadow(0 3px 3px #120d0ac0);
+  pointer-events: none;
+}
+
+.lab__car-body {
+  position: absolute;
+  inset: 10% 0;
+  border: 1px solid #8a211b;
+  border-radius: 29% 43% 43% 26% / 40% 52% 52% 40%;
+  background: linear-gradient(#e6543a, #c62d22 48%, #8e211a);
+}
+
+.lab__car-body::before, .lab__car-body::after {
+  position: absolute;
+  content: '';
+}
+.lab__car-body::before {
+  inset: -14% auto auto 12%;
+  width: 21%;
+  height: 26%;
+  border-radius: 0.15rem;
+  background: #181613;
+  box-shadow: 0 0.92rem #181613, 1.23em 0 #181613, 1.23em 0.92rem #181613;
+  font-size: clamp(0.82rem, 1.8vw, 1.17rem);
+}
+.lab__car-body::after {
+  top: 56%;
+  left: 33%;
+  width: 40%;
+  height: 34%;
+  background: #ffe189;
+  clip-path: polygon(0 85%, 49% 0, 48% 42%, 100% 15%, 42% 100%, 44% 62%);
+}
+
+.lab__car-cabin {
+  position: absolute;
+  top: 20%;
+  left: 41%;
+  width: 27%;
+  height: 56%;
+  border-radius: 28% 54% 54% 28%;
+  background:
+    radial-gradient(circle at 72% 32%, #36221b 0 11%, transparent 14%),
+    radial-gradient(circle at 72% 67%, #36221b 0 11%, transparent 14%),
+    linear-gradient(90deg, #622b24 25%, #f9f1d9 28%);
+  box-shadow: inset 0 0 0 1px #49242387;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .is-driving .lab__station .lab__card > :not(h3),
+  .is-driving .lab__reward .lab__card {
+    transition: opacity 440ms ease, transform 440ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .is-driving .lab__station:not(.has-arrived) .lab__card:not(:focus-within) > :not(h3),
+  .is-driving .lab__reward:not(.has-arrived):not(:target) .lab__card {
+    opacity: 0;
+    transform: translateY(0.7rem);
+    pointer-events: none;
+  }
+
+  .is-driving .lab__station .lab__pin {
+    transition: background-color 160ms ease, box-shadow 160ms ease;
+  }
+
+  .is-driving .lab__station.has-arrived .lab__pin {
+    background: var(--accent);
+    box-shadow: 0 0 0 3px #231e19, 0 0 0 6px #fff1b630;
+  }
 }

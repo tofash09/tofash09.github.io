@@ -3,45 +3,37 @@
 
   html { scroll-behavior: smooth; }
 
-  main { animation: page-slide-in 440ms var(--ease-out); }
+  main {
+    --slide-x: 0px;
+    --slide-y: clamp(1rem, 5vh, 2.75rem);
+    --slide-distance: 2.35rem;
+    animation: page-slide-in 450ms var(--ease-out);
+  }
 
-  .button, .site-nav a, .repo-link, .text-link, .lab-module {
+  [data-page-motion="right"] main { --slide-x: calc(-1 * var(--slide-distance)); --slide-y: 0px; }
+  [data-page-motion="left"] main { --slide-x: var(--slide-distance); --slide-y: 0px; }
+  [data-page-motion="none"] main { animation: none; }
+
+  @media (max-width: 56rem) {
+    main { --slide-distance: 1.35rem; }
+  }
+
+  @media (max-width: 43rem) {
+    main { --slide-distance: 0.9rem; }
+  }
+
+  .button, .site-nav a, .repo-link, .text-link {
     transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
   }
-
-  .lab__detail:not([hidden]), .lab__reward:not([hidden]) {
-    display: grid;
-    grid-template-rows: 1fr;
-    animation: panel-reveal 420ms var(--ease-out);
-  }
-
-  .lab__panel-content { min-block-size: 0; }
 }
 
 @keyframes page-slide-in {
   from {
     opacity: 0.4;
-    transform: translateX(clamp(0.5rem, 2.5vw, 1.4rem));
+    transform: translate(var(--slide-x), var(--slide-y));
   }
   to {
     opacity: 1;
-    transform: none;
-  }
-}
-
-@keyframes panel-reveal {
-  from {
-    grid-template-rows: 0fr;
-    margin-top: 0;
-    opacity: 0;
-    overflow: hidden;
-    transform: translateY(-0.45rem);
-  }
-  to {
-    grid-template-rows: 1fr;
-    margin-top: 1rem;
-    opacity: 1;
-    overflow: hidden;
     transform: none;
   }
 }

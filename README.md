@@ -8,7 +8,7 @@ A personal portfolio for the SITE 1101 course at ADA University. It introduces m
 - `about.html`: education, academic results, future goals, and the optional Home Lab game.
 - `projects.html`: project descriptions, personal contributions, and videos.
 - `styles/`: shared responsive styles.
-- `scripts/`: the Home Lab interaction, written in plain JavaScript.
+- `scripts/`: page-transition directions and the Home Lab drive, written in plain JavaScript.
 - `assets/`: site icons and public visual assets.
 
 ## Preview
@@ -19,4 +19,4 @@ The course handout and AI conversation are not part of the public site. The conv
 
 The three project images are AI-generated illustrations, not photographs of Team 20’s work. The video links point to the actual projects. The home-page portrait is my own photo.
 
-In Home Lab, opening all three modules unlocks the home-server blueprint. The rest of the About page works without JavaScript.
+On the About page, scrolling drives a small car past three Home Lab checkpoints. After the third stop it takes a side route down to the home-server blueprint. With reduced motion or JavaScript disabled, the checkpoints and blueprint are readable in order without the animated drive.
