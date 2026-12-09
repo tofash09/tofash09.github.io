@@ -1,8 +1,9 @@
 .projects-page {
-  background: #1a1014;
+  background: #0b0d1a;
 }
 
 .projects-layout {
+  --muted: #c5cce5;
   position: relative;
   padding-inline: clamp(0.75rem, 3vw, 2.25rem);
 }
@@ -19,47 +20,51 @@
 }
 
 .projects-layout::before {
-  --tube: #ff8177;
-  --glow: #ee322ca6;
+  --tube: #80e5ff;
+  --glow: #32bbffb3;
   inset-inline-start: 0;
 }
 
 .projects-layout::after {
-  --tube: #ffd18f;
-  --glow: #ff9227a6;
+  --tube: #bd9cff;
+  --glow: #8c4dffb3;
   inset-inline-end: 0;
 }
 
 .projects-layout .project {
-  --muted: #f2d5c2;
-  --line: #fff4e944;
+  --line: #baccff47;
   border-color: var(--panel-edge);
   background: var(--panel-fill);
 }
 
 .projects-layout #logic-gates {
-  --panel-fill: #58232b;
-  --panel-edge: #9f4d50;
-  --sign-light: #ffb0a8;
+  --panel-fill: #111a2b;
+  --panel-edge: #3b5b7b;
+  --sign-light: #9be5ff;
 }
 
 .projects-layout #hour-of-code {
-  --panel-fill: #60341f;
-  --panel-edge: #a96d4d;
-  --sign-light: #ffbd92;
+  --panel-fill: #18182c;
+  --panel-edge: #484875;
+  --sign-light: #b8baff;
 }
 
 .projects-layout #robotics {
-  --panel-fill: #583f20;
-  --panel-edge: #9d7740;
-  --sign-light: #ffdb93;
+  --panel-fill: #1b162a;
+  --panel-edge: #554476;
+  --sign-light: #d0b2ff;
 }
 
+.projects-layout .page-intro .eyebrow { color: #9be5ff; }
+.projects-layout .page-intro h1 span { color: #c3b0ff; }
 .projects-layout .project .eyebrow { color: var(--sign-light); }
 
 .projects-layout .project__media {
-  background: #24171a;
+  background: #0d1220;
 }
+
+.projects-layout .button--secondary { background: #a0beff0f; }
+.projects-layout .button--secondary:hover { background: #a0beff26; }
 
 @media (forced-colors: active) {
   .projects-layout::before, .projects-layout::after { display: none; }
