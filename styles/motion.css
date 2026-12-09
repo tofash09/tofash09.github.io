@@ -25,6 +25,25 @@
   .button, .site-nav a, .repo-link, .text-link {
     transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
   }
+
+  .site-nav[data-pill-slide]::before { animation: nav-pill-slide 480ms var(--ease-out); }
+  .site-nav[data-pill-slide] [data-pill-source] { animation: nav-label-leave 480ms linear; }
+  .site-nav[data-pill-slide] [aria-current] { animation: nav-label-enter 480ms linear; }
+}
+
+@keyframes nav-pill-slide {
+  from { width: var(--pill-start-width); transform: translateX(var(--pill-start-x)); }
+  to { width: var(--pill-width); transform: translateX(var(--pill-x)); }
+}
+
+@keyframes nav-label-leave {
+  0%, 14% { color: var(--accent); }
+  36%, 100% { color: var(--accent-muted); }
+}
+
+@keyframes nav-label-enter {
+  0%, 26% { color: var(--accent-muted); }
+  52%, 100% { color: var(--accent); }
 }
 
 @keyframes page-slide-in {

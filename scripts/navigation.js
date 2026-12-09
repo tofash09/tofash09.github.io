@@ -4,6 +4,7 @@
   const storageKey = 'portfolio.page-navigation';
   const root = document.documentElement;
   const current = sectionFor(new URL(location.href));
+  let movePill;
 
   function sectionFor(url) {
     if (url.protocol !== location.protocol || url.origin !== location.origin ||
@@ -37,10 +38,47 @@
       ? 'up'
       : previous < current ? 'left' : 'right';
     saveNavigation({ current });
+    return previous;
   }
 
   const navigation = performance.getEntriesByType('navigation')[0];
-  setDirection(navigation?.type);
+  const initialSection = setDirection(navigation?.type);
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const nav = document.querySelector('.site-nav');
+    const links = [...nav.querySelectorAll('a')];
+    const selected = nav.querySelector('[aria-current="page"]');
+    let source;
+
+    function measurePill() {
+      const left = nav.getBoundingClientRect().left + nav.clientLeft;
+      const target = selected.getBoundingClientRect();
+      const start = source?.getBoundingClientRect() ?? target;
+
+      nav.style.setProperty('--pill-x', `${target.left - left}px`);
+      nav.style.setProperty('--pill-width', `${target.width}px`);
+      nav.style.setProperty('--pill-start-x', `${start.left - left}px`);
+      nav.style.setProperty('--pill-start-width', `${start.width}px`);
+    }
+
+    movePill = (from) => {
+      nav.removeAttribute('data-pill-slide');
+      source?.removeAttribute('data-pill-source');
+      source = from === current ? undefined : links[from];
+      measurePill();
+      if (!source) return;
+
+      source.setAttribute('data-pill-source', '');
+      // Also restart the animation when restoring an already animated page.
+      getComputedStyle(nav, '::before').animationName;
+      nav.setAttribute('data-pill-slide', '');
+    };
+
+    nav.classList.add('has-indicator');
+    movePill(initialSection);
+    const resize = new ResizeObserver(measurePill);
+    for (const link of links) resize.observe(link);
+  });
 
   document.addEventListener('click', (event) => {
     if (event.defaultPrevented || event.button !== 0 || event.metaKey ||
@@ -60,6 +98,7 @@
     root.dataset.pageMotion = 'none';
     // A cached page can return with the same direction; restart its finished animation.
     getComputedStyle(document.querySelector('main')).animationName;
-    setDirection('back_forward');
+    const previous = setDirection('back_forward');
+    movePill?.(previous);
   });
 })();

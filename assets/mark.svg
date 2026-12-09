@@ -5,6 +5,6 @@
       <stop offset="1" stop-color="#ff775c"/>
     </linearGradient>
   </defs>
-  <rect width="40" height="40" rx="13" fill="#392528"/>
+  <rect width="40" height="40" rx="13" fill="#a91d29"/>
   <path d="M9 14h10m-5 0v12m8 0V14l5 7 5-7v12" fill="none" stroke="url(#mark)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
