@@ -17,6 +17,6 @@ Open `index.html` in a browser, or serve this directory with a local static serv
 
 The course handout and AI conversation are not part of the public site. The conversation is a separate course submission.
 
-The three project images are AI-generated illustrations, not photographs of Team 20’s work. The video links point to the actual projects. The home-page portrait is a placeholder until a photo is selected for publication.
+The three project images are AI-generated illustrations, not photographs of Team 20’s work. The video links point to the actual projects. The home-page portrait is my own photo.
 
 In Home Lab, opening all three modules unlocks the home-server blueprint. The rest of the About page works without JavaScript.
