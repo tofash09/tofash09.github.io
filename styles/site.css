@@ -359,18 +359,17 @@ img { display: block; max-width: 100%; }
   grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
 }
 
-.project__placeholder {
-  display: grid;
-  place-items: center;
-  min-height: 13rem;
-  padding: 1rem;
-  background: linear-gradient(134deg, #263667, #2e2049);
-  color: #dbd7ff;
-  font-family: var(--display);
-  font-size: clamp(1.6rem, 3vw, 2.7rem);
-  font-weight: 700;
-  text-align: center;
+.project__media {
+  align-self: center;
+  overflow: hidden;
+  margin: 0.75rem 0 0.75rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: calc(var(--radius) - 0.45rem);
+  background: #17182a;
 }
+
+.project__media img { width: 100%; height: auto; }
+.project__media figcaption { padding: 0.65rem 0.9rem; color: var(--muted); font-size: 0.8rem; }
 
 .project__body { align-self: center; padding: clamp(1.4rem, 4vw, 3rem); }
 .project__body h2 { margin-top: 0.5rem; }
@@ -393,6 +392,7 @@ img { display: block; max-width: 100%; }
   .hero__intro { margin-top: 1.2rem; }
   .portrait { aspect-ratio: 1.32; }
   .bento-card--lab { grid-row: auto; min-height: 16rem; }
+  .project__media { margin: 0.65rem 0.65rem 0; }
 }
 
 @media (forced-colors: active) {

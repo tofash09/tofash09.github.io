@@ -15,3 +15,5 @@ A personal portfolio for the SITE 1101 course at ADA University. It introduces m
 Open `index.html` in a browser, or serve this directory with a local static server. No build step is required. For GitHub Pages, publish the repository root from the selected publishing branch.
 
 The course handout and AI conversation are not part of the public site. The conversation is a separate course submission.
+
+The three project images are AI-generated illustrations, not photographs of Team 20’s work. The video links point to the actual projects. The home-page portrait is a placeholder until a photo is selected for publication.
