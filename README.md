@@ -19,4 +19,6 @@ The course handout and AI conversation are not part of the public site. The conv
 
 The three project images are AI-generated illustrations, not photographs of Team 20’s work. The video links point to the actual projects. The home-page portrait is my own photo.
 
-On the About page, scrolling drives a small car past three Home Lab checkpoints. After the third stop it takes a side route down to the home-server blueprint. With reduced motion or JavaScript disabled, the checkpoints and blueprint are readable in order without the animated drive.
+On the About page, scrolling drives Lightning McQueen past three Home Lab checkpoints. The road continues past the third stop to the home-server plan. With reduced motion or JavaScript disabled, the checkpoints and the plan are readable in order without the animated drive.
+
+The Lightning McQueen pixel sprite is by **BRANDO_247**, credited on the supplied sprite sheet. The site uses cropped directional frames from that sheet.

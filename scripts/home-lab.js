@@ -1,19 +1,35 @@
 const lab = document.querySelector('#home-lab');
+const runway = lab.querySelector('.lab__runway');
+const viewport = lab.querySelector('.lab__viewport');
 const route = lab.querySelector('.lab__route');
-const roadSurfaces = route.querySelectorAll('.lab__road-edge, .lab__road, .lab__road-center');
-const exitLine = route.querySelector('.lab__exit-line');
+const roadSurfaces = route.querySelectorAll('[data-road-surface]');
 const drivePath = route.querySelector('[data-drive-path]');
 const car = route.querySelector('.lab__car');
 const stations = [...route.querySelectorAll('[data-station]')];
-const reward = route.querySelector('#blueprint');
+const reward = route.querySelector('#server-pit-stop');
 const marks = [...route.querySelectorAll('[data-start], [data-waypoint], [data-road-end], [data-side-turn], [data-finish]')];
+const skipDrive = lab.querySelector('[data-skip-drive]');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const spriteLastFrame = 11;
+const scrollPerTrackPixel = 1.8;
 let geometry;
 let frame;
 
 function curve(from, to) {
   const middle = (from.y + to.y) / 2;
   return ` C ${from.x} ${middle} ${to.x} ${middle} ${to.x} ${to.y}`;
+}
+
+function lengthAtY(length, y) {
+  // The course only moves downward, so each checkpoint's Y identifies its place on the road.
+  let start = 0;
+  let end = length;
+  for (let i = 0; i < 14; i++) {
+    const middle = (start + end) / 2;
+    if (drivePath.getPointAtLength(middle).y < y) start = middle;
+    else end = middle;
+  }
+  return (start + end) / 2;
 }
 
 function buildCourse() {
@@ -26,77 +42,100 @@ function buildCourse() {
     };
   });
 
-  const [start, ...afterStart] = points;
-  const waypoints = afterStart.slice(0, stations.length);
-  const [roadEnd, sideTurn, finish] = afterStart.slice(stations.length);
+  const [start, ...rest] = points;
+  const finish = rest.at(-1);
   let road = `M ${start.x} ${start.y}`;
+  for (const [index, point] of rest.slice(0, -1).entries()) road += curve(points[index], point);
+  road += ` L ${finish.x} ${finish.y}`;
 
-  for (let i = 1; i <= waypoints.length + 1; i++) {
-    road += curve(points[i - 1], points[i]);
-  }
-
-  const exit = curve(roadEnd, sideTurn) + ` L ${finish.x} ${finish.y}`;
+  drivePath.setAttribute('d', road);
   for (const surface of roadSurfaces) surface.setAttribute('d', road);
-  exitLine.setAttribute('d', `M ${roadEnd.x} ${roadEnd.y}${exit}`);
-  drivePath.setAttribute('d', road + exit);
-  geometry = { start, waypoints, finish, length: drivePath.getTotalLength() };
+
+  const length = drivePath.getTotalLength();
+  const travel = Math.ceil(length * scrollPerTrackPixel);
+  runway.style.setProperty('--drive-distance', `${travel}px`);
+  geometry = {
+    length,
+    travel,
+    checkpoints: rest.slice(0, stations.length).map((point) => lengthAtY(length, point.y)),
+    stickyTop: parseFloat(getComputedStyle(viewport).top),
+    windowHeight: viewport.clientHeight,
+    maximumCamera: Math.max(0, bounds.height - viewport.clientHeight),
+  };
   scheduleDrive();
 }
 
-function between(value, start, end) {
-  return Math.max(0, Math.min(1, (value - start) / Math.max(1, end - start)));
+function runwayStart() {
+  return runway.getBoundingClientRect().top + window.scrollY - geometry.stickyTop;
+}
+
+function updateSprite(distance, point) {
+  const ahead = drivePath.getPointAtLength(Math.min(geometry.length, distance + 4));
+  const behind = drivePath.getPointAtLength(Math.max(0, distance - 4));
+  // The sheet runs from rear view, through right-facing poses, to front view.
+  const angle = Math.atan2(ahead.x - behind.x, behind.y - ahead.y);
+  const pose = Math.round(Math.abs(angle) * spriteLastFrame / Math.PI);
+  const facing = angle < 0 && pose > 0 && pose < spriteLastFrame ? -1 : 1;
+
+  car.style.transform = `translate(${point.x}px, ${point.y}px) translate(-50%, -50%)`;
+  car.style.setProperty('--car-frame', pose);
+  car.style.setProperty('--car-facing', facing);
 }
 
 function drive() {
   frame = undefined;
   if (!geometry || reducedMotion.matches) return;
 
-  const { start, waypoints, finish, length } = geometry;
-  const last = waypoints.at(-1);
-  const viewport = window.innerHeight;
-  const pagePosition = window.scrollY;
-  const routeTop = route.getBoundingClientRect().top + pagePosition;
-  const driveLine = routeTop - viewport * 0.57;
-  const firstScroll = driveLine + start.y;
-  const maxScroll = document.documentElement.scrollHeight - viewport;
-  const finishScroll = Math.min(driveLine + finish.y, maxScroll);
-  // Reserve some scroll after the last checkpoint even on short pages or very tall viewports.
-  const exitRoom = Math.min(viewport * 0.18, Math.max(1, finishScroll - firstScroll) * 0.28);
-  const lastScroll = Math.min(driveLine + last.y, finishScroll - exitRoom);
-
-  let destination;
-  if (pagePosition >= finishScroll - 1) {
-    destination = finish.y;
-  } else if (pagePosition < lastScroll) {
-    destination = start.y + (last.y - start.y) * between(pagePosition, firstScroll, lastScroll);
-  } else {
-    destination = last.y + (finish.y - last.y) * between(pagePosition, lastScroll, finishScroll);
-  }
-
-  // The road never goes uphill in page coordinates, so a binary search locates its current point.
-  let low = 0;
-  let high = length;
-  for (let i = 0; i < 12; i++) {
-    const middle = (low + high) / 2;
-    if (drivePath.getPointAtLength(middle).y < destination) low = middle;
-    else high = middle;
-  }
-
-  const distance = (low + high) / 2;
+  const travelled = Math.max(0, window.scrollY - runwayStart());
+  const finished = travelled >= geometry.travel - 1;
+  const distance = (finished ? 1 : travelled / geometry.travel) * geometry.length;
   const point = drivePath.getPointAtLength(distance);
-  const ahead = drivePath.getPointAtLength(Math.min(length, distance + 2));
-  const behind = drivePath.getPointAtLength(Math.max(0, distance - 2));
-  const heading = Math.atan2(ahead.y - behind.y, ahead.x - behind.x);
-  car.style.transform = `translate(${point.x}px, ${point.y}px) translate(-50%, -50%) rotate(${heading}rad)`;
+  const camera = Math.min(geometry.maximumCamera, Math.max(0, point.y - geometry.windowHeight * 0.46));
 
+  route.style.transform = `translateY(${-camera}px)`;
+  updateSprite(distance, point);
   for (const [index, station] of stations.entries()) {
-    if (destination >= waypoints[index].y) station.classList.add('has-arrived');
+    if (distance + 1 >= geometry.checkpoints[index]) station.classList.add('has-arrived');
   }
-  if (destination >= finish.y) reward.classList.add('has-arrived');
+  if (finished) reward.classList.add('has-arrived');
 }
 
 function scheduleDrive() {
-  if (frame === undefined) frame = window.requestAnimationFrame(drive);
+  if (frame === undefined) frame = requestAnimationFrame(drive);
+}
+
+function seek(distance) {
+  const top = runwayStart() + geometry.travel * distance / geometry.length;
+  window.scrollTo({ top: Math.ceil(top), behavior: 'instant' });
+  scheduleDrive();
+}
+
+function goToPitStop() {
+  if (!geometry || reducedMotion.matches) return;
+  seek(geometry.length);
+  reward.focus({ preventScroll: true });
+}
+
+skipDrive.addEventListener('click', (event) => {
+  if (!geometry || reducedMotion.matches || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  if (location.hash !== skipDrive.hash) history.pushState(null, '', skipDrive.hash);
+  goToPitStop();
+});
+
+route.addEventListener('focusin', (event) => {
+  const station = event.target.closest('[data-station]');
+  if (!station || !geometry || reducedMotion.matches) return;
+
+  const focused = event.target.getBoundingClientRect();
+  const visibleArea = viewport.getBoundingClientRect();
+  if (focused.top < visibleArea.top || focused.bottom > visibleArea.bottom) {
+    seek(geometry.checkpoints[stations.indexOf(station)]);
+  }
+});
+
+function followPitStopLink() {
+  if (location.hash === skipDrive.hash) goToPitStop();
 }
 
 const resize = new ResizeObserver(buildCourse);
@@ -104,15 +143,19 @@ function syncMotion() {
   lab.classList.toggle('is-driving', !reducedMotion.matches);
   if (reducedMotion.matches) {
     resize.disconnect();
+    route.style.removeProperty('transform');
     return;
   }
   buildCourse();
   resize.observe(route);
+  resize.observe(viewport);
   for (const station of stations) resize.observe(station);
   resize.observe(reward);
 }
 
 window.addEventListener('scroll', scheduleDrive, { passive: true });
 window.addEventListener('resize', scheduleDrive);
+window.addEventListener('pageshow', followPitStopLink);
+window.addEventListener('hashchange', followPitStopLink);
 reducedMotion.addEventListener('change', syncMotion);
 syncMotion();

@@ -32,19 +32,35 @@
 .lab__header .text-link { font-size: 0.9rem; }
 .lab.is-driving .lab__drive-hint { display: block; }
 
+.lab.is-driving .lab__runway {
+  --track-top: clamp(0.5rem, 4svh, 2.25rem);
+  --track-window: calc(100svh - var(--track-top) - 1rem);
+  min-height: calc(var(--track-window) + var(--drive-distance, 0px));
+}
+
+.is-driving .lab__viewport {
+  position: sticky;
+  top: var(--track-top);
+  height: var(--track-window);
+  overflow: hidden;
+  isolation: isolate;
+}
+
 .lab__route {
-  --station-lane: clamp(3.9rem, 23%, 15rem);
-  --exit-lane: clamp(3rem, 9%, 5.25rem);
-  --road-width: clamp(1.45rem, 3vw, 2.55rem);
+  --station-lane: clamp(4.45rem, 23%, 15rem);
+  --exit-lane: clamp(4.2rem, 11%, 6.5rem);
+  --road-width: clamp(2.75rem, 5vw, 4.65rem);
   position: relative;
   isolation: isolate;
 }
+
+.is-driving .lab__route { padding-block-end: 0.75rem; }
 
 .lab__course {
   padding: clamp(0.7rem, 2.4vw, 1.8rem);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: radial-gradient(ellipse at 14% 38%, #4b3828, transparent 65%), var(--surface);
+  background: radial-gradient(ellipse at 9% 45%, #661e1538, transparent 65%), var(--surface);
 }
 
 .lab__stations { display: grid; gap: 0.75rem; margin: 0; padding: 0; }
@@ -88,15 +104,24 @@
   scroll-margin-top: 1rem;
 }
 
-.lab__reward .lab__card { background: var(--accent); }
+.lab__reward .lab__card { background: var(--accent-sweep, var(--accent)); }
 .lab__reward .eyebrow { color: var(--accent-muted); }
 .lab__reward h3 { margin-top: 0.4rem; }
+
+.lab__credits {
+  display: none;
+  margin-top: 0.75rem;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.is-driving .lab__credits { display: block; }
 
 .lab__map, .lab__pin, .lab__car,
 .lab__start, .lab__runoff, .lab__exit { display: none; }
 
 .is-driving .lab__station {
-  min-height: clamp(10rem, 26vh, 16rem);
+  min-height: clamp(16rem, 40svh, 24rem);
   padding-inline-start: var(--station-lane);
 }
 
@@ -111,9 +136,9 @@
   display: block;
 }
 
-.lab__start { height: clamp(3.7rem, 8vw, 6.5rem); }
-.lab__runoff { height: clamp(3.4rem, 6vw, 5rem); }
-.lab__exit { height: clamp(7.5rem, 17vw, 12.5rem); }
+.lab__start { height: clamp(6rem, 12vw, 9rem); }
+.lab__runoff { height: clamp(5.75rem, 10vw, 8rem); }
+.lab__exit { height: clamp(15rem, 25vw, 21rem); }
 
 .is-driving .lab__map {
   position: absolute;
@@ -126,26 +151,30 @@
   pointer-events: none;
 }
 
-.lab__map path { fill: none; stroke-linecap: round; }
+.lab__map > path {
+  fill: none;
+  stroke-linecap: square;
+  shape-rendering: crispEdges;
+}
+
+.lab__road-shoulder {
+  stroke: #201c20;
+  stroke-width: calc(var(--road-width) + 0.7rem);
+}
+
 .lab__road-edge {
-  stroke: #77634a;
-  stroke-width: calc(var(--road-width) + 0.25rem);
+  stroke: #938b86;
+  stroke-width: calc(var(--road-width) + 0.3rem);
 }
 .lab__road {
-  stroke: #231e19;
+  stroke: url(#lab-asphalt);
   stroke-width: var(--road-width);
 }
 .lab__road-center {
-  stroke: #b9a077;
-  stroke-width: 1.5;
-  stroke-dasharray: 7 10;
+  stroke: #f9d97f;
+  stroke-width: 2px;
+  stroke-dasharray: 10 16;
 }
-.lab__exit-line {
-  stroke: #a9936c;
-  stroke-width: 2;
-  stroke-dasharray: 4 7;
-}
-.lab__map [data-drive-path] { stroke: none; }
 
 .is-driving .lab__pin {
   position: absolute;
@@ -186,7 +215,7 @@
   box-shadow: none;
 }
 
-.is-driving :is([data-side-turn], [data-finish]) { left: calc(100% - var(--exit-lane) * 0.45); }
+.is-driving :is([data-side-turn], [data-finish]) { left: calc(100% - var(--exit-lane) * 0.5); }
 .is-driving [data-side-turn] {
   top: 83%;
   width: 0;
@@ -203,59 +232,27 @@
 }
 
 .is-driving .lab__car {
+  --car-size: clamp(2.65rem, 4.6vw, 4rem);
   position: absolute;
   top: 0;
   left: 0;
   z-index: 4;
   display: block;
-  width: clamp(2.25rem, 4.6vw, 3.15rem);
-  aspect-ratio: 2.23;
-  filter: drop-shadow(0 3px 3px #120d0ac0);
+  width: var(--car-size);
+  aspect-ratio: 4 / 3;
+  filter: drop-shadow(0 2px 1px #150e0daa);
   pointer-events: none;
 }
 
-.lab__car-body {
+.lab__car::before {
   position: absolute;
-  inset: 10% 0;
-  border: 1px solid #8a211b;
-  border-radius: 29% 43% 43% 26% / 40% 52% 52% 40%;
-  background: linear-gradient(#e6543a, #c62d22 48%, #8e211a);
-}
-
-.lab__car-body::before, .lab__car-body::after {
-  position: absolute;
+  inset: 0;
+  background: url('../assets/lab/mcqueen-directions.png') no-repeat;
+  background-size: calc(var(--car-size) * 12) 100%;
+  background-position-x: calc(-1 * var(--car-size) * var(--car-frame, 11));
+  image-rendering: pixelated;
+  transform: scaleX(var(--car-facing, 1));
   content: '';
-}
-.lab__car-body::before {
-  inset: -14% auto auto 12%;
-  width: 21%;
-  height: 26%;
-  border-radius: 0.15rem;
-  background: #181613;
-  box-shadow: 0 0.92rem #181613, 1.23em 0 #181613, 1.23em 0.92rem #181613;
-  font-size: clamp(0.82rem, 1.8vw, 1.17rem);
-}
-.lab__car-body::after {
-  top: 56%;
-  left: 33%;
-  width: 40%;
-  height: 34%;
-  background: #ffe189;
-  clip-path: polygon(0 85%, 49% 0, 48% 42%, 100% 15%, 42% 100%, 44% 62%);
-}
-
-.lab__car-cabin {
-  position: absolute;
-  top: 20%;
-  left: 41%;
-  width: 27%;
-  height: 56%;
-  border-radius: 28% 54% 54% 28%;
-  background:
-    radial-gradient(circle at 72% 32%, #36221b 0 11%, transparent 14%),
-    radial-gradient(circle at 72% 67%, #36221b 0 11%, transparent 14%),
-    linear-gradient(90deg, #622b24 25%, #f9f1d9 28%);
-  box-shadow: inset 0 0 0 1px #49242387;
 }
 
 @media (prefers-reduced-motion: no-preference) {

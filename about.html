@@ -74,65 +74,74 @@
       <header class="lab__header">
         <div>
           <h2 id="lab-title">Home Lab</h2>
-          <p class="lab__drive-hint">Scroll to drive through three checkpoints and unlock my home server blueprint.</p>
+          <p class="lab__drive-hint">Scroll to drive through three checkpoints, then follow the road to the server pit stop.</p>
         </div>
-        <a class="text-link" href="#blueprint">Skip to blueprint</a>
+        <a class="text-link" href="#server-pit-stop" data-skip-drive>Skip to the pit stop</a>
       </header>
 
-      <div class="lab__route">
-        <svg class="lab__map" aria-hidden="true" focusable="false">
-          <path class="lab__road-edge"></path>
-          <path class="lab__road"></path>
-          <path class="lab__road-center"></path>
-          <path class="lab__exit-line"></path>
-          <path data-drive-path></path>
-        </svg>
-        <div class="lab__car" aria-hidden="true">
-          <span class="lab__car-body"></span>
-          <span class="lab__car-cabin"></span>
-        </div>
+      <div class="lab__runway">
+        <div class="lab__viewport">
+          <div class="lab__route">
+            <svg class="lab__map" aria-hidden="true" focusable="false">
+              <defs>
+                <pattern id="lab-asphalt" width="20" height="20" patternUnits="userSpaceOnUse">
+                  <path fill="#343137" d="M0 0h20v20H0z"/>
+                  <path fill="#444148" d="M1 1h2v2H1zM12 5h3v2h-3zM6 12h2v3H6zM17 17h2v2h-2z"/>
+                  <path fill="#27242a" d="M6 5h2v2H6zM14 11h2v2h-2zM1 17h3v2H1z"/>
+                  <path fill="#524d53" d="M17 2h1v1h-1zM3 8h2v1H3zM11 16h1v2h-1z"/>
+                </pattern>
+              </defs>
+              <path class="lab__road-shoulder" data-road-surface></path>
+              <path class="lab__road-edge" data-road-surface></path>
+              <path class="lab__road" data-road-surface></path>
+              <path class="lab__road-center" data-drive-path></path>
+            </svg>
+            <div class="lab__car" aria-hidden="true"></div>
 
-        <div class="lab__course">
-          <div class="lab__start" aria-hidden="true">
-            <span class="lab__pin lab__pin--start" data-start></span>
-          </div>
-          <ol class="lab__stations">
-            <li class="lab__station" data-station>
-              <span class="lab__pin" data-waypoint aria-hidden="true"></span>
-              <div class="lab__card">
-                <h3>Education</h3>
-                <p>I used to study at School No. 60 in Baku. I went back to help teach seventh graders for Hour of Code. Now I study Information Technology at ADA University and practice Python through CS50P.</p>
+            <div class="lab__course">
+              <div class="lab__start" aria-hidden="true">
+                <span class="lab__pin lab__pin--start" data-start></span>
               </div>
-            </li>
-            <li class="lab__station" data-station>
-              <span class="lab__pin" data-waypoint aria-hidden="true"></span>
-              <div class="lab__card">
-                <h3>Team Projects</h3>
-                <p>I led Team 20 on all three SITE 1101 projects. I filmed our logic-gate work, taught during Hour of Code, and coordinated the robotics team. Video editing was the part I did every time.</p>
-                <a class="text-link" href="projects.html">Explore Team 20’s work</a>
-              </div>
-            </li>
-            <li class="lab__station" data-station>
-              <span class="lab__pin" data-waypoint aria-hidden="true"></span>
-              <div class="lab__card">
-                <h3>What’s Next</h3>
-                <p>I’d like to see how technology teams work through an internship, keep studying beyond my degree, and get comfortable with the basics of finance.</p>
-              </div>
-            </li>
-          </ol>
-          <div class="lab__runoff" aria-hidden="true"><span class="lab__pin" data-road-end></span></div>
-        </div>
+              <ol class="lab__stations">
+                <li class="lab__station" data-station>
+                  <span class="lab__pin" data-waypoint aria-hidden="true"></span>
+                  <div class="lab__card">
+                    <h3>Education</h3>
+                    <p>I used to study at School No. 60 in Baku. I went back to help teach seventh graders for Hour of Code. Now I study Information Technology at ADA University and practice Python through CS50P.</p>
+                  </div>
+                </li>
+                <li class="lab__station" data-station>
+                  <span class="lab__pin" data-waypoint aria-hidden="true"></span>
+                  <div class="lab__card">
+                    <h3>Team Projects</h3>
+                    <p>I led Team 20 on all three SITE 1101 projects. I filmed our logic-gate work, taught during Hour of Code, and coordinated the robotics team. Video editing was the part I did every time.</p>
+                    <a class="text-link" href="projects.html">Explore Team 20’s work</a>
+                  </div>
+                </li>
+                <li class="lab__station" data-station>
+                  <span class="lab__pin" data-waypoint aria-hidden="true"></span>
+                  <div class="lab__card">
+                    <h3>What’s Next</h3>
+                    <p>I’d like to see how technology teams work through an internship, keep studying beyond my degree, and get comfortable with the basics of finance.</p>
+                  </div>
+                </li>
+              </ol>
+              <div class="lab__runoff" aria-hidden="true"><span class="lab__pin" data-road-end></span></div>
+            </div>
 
-        <div class="lab__exit" aria-hidden="true"><span class="lab__pin" data-side-turn></span></div>
-        <section class="lab__reward" id="blueprint" aria-labelledby="blueprint-title">
-          <span class="lab__pin lab__pin--finish" data-finish aria-hidden="true"></span>
-          <div class="lab__card">
-            <p class="eyebrow">Blueprint unlocked</p>
-            <h3 id="blueprint-title">My first home server</h3>
-            <p>I’d start with a laptop that’s no longer in regular use, set it up for file storage, and then see if I can host a private movie night for friends.</p>
+            <div class="lab__exit" aria-hidden="true"><span class="lab__pin" data-side-turn></span></div>
+            <section class="lab__reward" id="server-pit-stop" aria-labelledby="pit-stop-title" tabindex="-1">
+              <span class="lab__pin lab__pin--finish" data-finish aria-hidden="true"></span>
+              <div class="lab__card">
+                <p class="eyebrow">Pit stop unlocked</p>
+                <h3 id="pit-stop-title">My first home server</h3>
+                <p>I’d start with a laptop that’s no longer in regular use, set it up for file storage, and then see if I can host a private movie night for friends.</p>
+              </div>
+            </section>
           </div>
-        </section>
+        </div>
       </div>
+      <p class="lab__credits">Lightning McQueen pixel sprites: BRANDO_247.</p>
     </section>
   </main>
 
