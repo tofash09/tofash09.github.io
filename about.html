@@ -7,6 +7,8 @@
   <title>About — Tofig Mammadov</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles/site.css">
+  <link rel="stylesheet" href="styles/home-lab.css">
+  <script src="scripts/home-lab.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -30,7 +32,8 @@
   <main id="main" class="wrap inner-page">
     <header class="page-intro">
       <h1>About <span>me</span></h1>
-      <p>I’m Tofig, a first-year BSc in Information Technology student at ADA University. I’m from Baku, and I went to School No. 60 in the Yasamal district.</p>
+      <p>I’m Tofig, a first-year BSc in Information Technology student at ADA University. I live in Baku, where I went to School No. 60 in the Yasamal district.</p>
+      <a class="text-link lab-jump" href="#home-lab" hidden>Explore Home Lab</a>
     </header>
 
     <div class="about-grid">
@@ -64,6 +67,56 @@
         <p>I want to finish my IT degree, earn additional certifications through platforms like Coursera, and gain practical experience through a technology internship. Alongside that, I want to learn the fundamentals of finance.</p>
       </section>
     </div>
+
+    <section class="lab" id="home-lab" aria-labelledby="lab-title" hidden>
+      <header class="lab__header">
+        <div>
+          <h2 id="lab-title">Home Lab</h2>
+          <p>Bring three modules online to unlock my home server blueprint.</p>
+        </div>
+        <button class="button button--secondary lab__reset" type="button" data-reset disabled>Reset lab</button>
+      </header>
+
+      <div class="lab__progress">
+        <progress max="3" value="0" aria-label="Modules online"></progress>
+        <p data-status role="status">0 of 3 modules online</p>
+      </div>
+
+      <div class="lab__modules">
+        <button class="lab-module" type="button" aria-expanded="false" aria-controls="module-education">
+          <span class="lab-module__title">Education</span>
+          <span class="lab-module__state">Standby</span>
+        </button>
+        <button class="lab-module" type="button" aria-expanded="false" aria-controls="module-team">
+          <span class="lab-module__title">Team Projects</span>
+          <span class="lab-module__state">Standby</span>
+        </button>
+        <button class="lab-module" type="button" aria-expanded="false" aria-controls="module-next">
+          <span class="lab-module__title">What’s Next</span>
+          <span class="lab-module__state">Standby</span>
+        </button>
+      </div>
+
+      <section class="lab__detail" id="module-education" hidden>
+        <h3>Back to School No. 60</h3>
+        <p>I used to study at School No. 60. For Hour of Code, I went back to help teach an introductory programming lesson for seventh graders. Now I study IT at ADA and practice Python through CS50P.</p>
+      </section>
+      <section class="lab__detail" id="module-team" hidden>
+        <h3>Three projects, three roles</h3>
+        <p>I led Team 20 on all three projects, but my part changed each time: I filmed our logic-gate work, taught during Hour of Code, and coordinated the robotics team. Video editing was the part I did every time.</p>
+        <a class="text-link" href="projects.html">Explore Team 20’s work</a>
+      </section>
+      <section class="lab__detail" id="module-next" hidden>
+        <h3>What I want to learn next</h3>
+        <p>I’d like to see how technology teams work through an internship, keep studying beyond my degree, and get comfortable with the basics of finance.</p>
+      </section>
+
+      <section class="lab__reward" data-reward hidden>
+        <p class="eyebrow">Blueprint unlocked</p>
+        <h3>My first home server</h3>
+        <p>I’d start with a laptop that’s no longer in regular use, set it up for file storage, and then see if I can host a private movie night for friends.</p>
+      </section>
+    </section>
   </main>
 
   <footer class="site-footer wrap">
