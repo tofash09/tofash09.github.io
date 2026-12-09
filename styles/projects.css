@@ -1,0 +1,106 @@
+.projects-page {
+  background: #0c111b;
+}
+
+.projects-page main {
+  --surface: #141c29;
+  --surface-raised: #1b2635;
+  --muted: #c7cfdb;
+  --line: #b5cbe32e;
+}
+
+.projects-hero {
+  position: relative;
+  display: flex;
+  align-items: end;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: clamp(22rem, 39vw, 33rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #101725;
+}
+
+.projects-hero__scene {
+  position: absolute;
+  inset: 0;
+}
+
+.projects-hero__scene img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 75% center;
+}
+
+.projects-hero__scene::before, .projects-hero__scene::after {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  content: '';
+}
+
+.projects-hero__scene::before {
+  background:
+    radial-gradient(ellipse at 76% 19%, #39dfff76, transparent 29%),
+    radial-gradient(ellipse at 85% 71%, #ff465967, transparent 42%);
+  opacity: 0.32;
+  mix-blend-mode: screen;
+}
+
+.projects-hero__scene::after {
+  background: linear-gradient(90deg, #090f1af5 0%, #090f1ac9 32%, #090f1a47 60%, transparent 81%);
+}
+
+.projects-hero__copy {
+  position: relative;
+  max-width: 45rem;
+  padding: clamp(1.3rem, 5vw, 3.8rem);
+}
+
+.projects-hero__copy > p:last-child {
+  max-width: 32ch;
+  color: #dce5f5;
+  font-size: clamp(1rem, 1.75vw, 1.16rem);
+}
+
+.projects-hero h1 span {
+  color: #ff8278;
+  text-shadow: 0 0 1rem #ff53484d;
+}
+
+.projects-page .project {
+  --sign-light: #ff8782;
+  border-inline-start-color: var(--sign-light);
+}
+
+.projects-page .project:nth-child(2) { --sign-light: #81d7e8; }
+.projects-page .project:nth-child(3) { --sign-light: #ffcd71; }
+.projects-page .project .eyebrow { color: var(--sign-light); }
+
+@media (max-width: 43rem) {
+  .projects-hero { display: block; min-height: auto; }
+
+  .projects-hero__scene {
+    position: relative;
+    aspect-ratio: 1.8;
+  }
+
+  .projects-hero__scene::after {
+    background: linear-gradient(0deg, #101725 0%, transparent 44%);
+  }
+
+  .projects-hero__copy { padding-top: 0.6rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .projects-hero__scene::before {
+    animation: neon-reflection 4.8s ease-in-out;
+  }
+}
+
+@keyframes neon-reflection {
+  0%, 100% { opacity: 0.32; }
+  38% { opacity: 0.68; }
+  72% { opacity: 0.43; }
+}
