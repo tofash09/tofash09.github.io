@@ -108,6 +108,9 @@
 
 .lab__detail, .lab__reward {
   margin-top: 1rem;
+}
+
+.lab__panel-content {
   padding: clamp(1rem, 3vw, 1.5rem);
   border: 1px solid var(--line);
   border-radius: 1rem;
@@ -119,6 +122,8 @@
 .lab__reward {
   --muted: var(--accent-muted);
   color: var(--accent-ink);
+}
+.lab__reward .lab__panel-content {
   background: var(--accent);
 }
 .lab__reward .eyebrow { color: var(--accent-muted); }

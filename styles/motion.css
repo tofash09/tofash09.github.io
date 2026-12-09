@@ -1,0 +1,47 @@
+@media (prefers-reduced-motion: no-preference) {
+  :root { --ease-out: cubic-bezier(0.22, 1, 0.36, 1); }
+
+  html { scroll-behavior: smooth; }
+
+  main { animation: page-slide-in 440ms var(--ease-out); }
+
+  .button, .site-nav a, .repo-link, .text-link, .lab-module {
+    transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+  }
+
+  .lab__detail:not([hidden]), .lab__reward:not([hidden]) {
+    display: grid;
+    grid-template-rows: 1fr;
+    animation: panel-reveal 420ms var(--ease-out);
+  }
+
+  .lab__panel-content { min-block-size: 0; }
+}
+
+@keyframes page-slide-in {
+  from {
+    opacity: 0.4;
+    transform: translateX(clamp(0.5rem, 2.5vw, 1.4rem));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes panel-reveal {
+  from {
+    grid-template-rows: 0fr;
+    margin-top: 0;
+    opacity: 0;
+    overflow: hidden;
+    transform: translateY(-0.45rem);
+  }
+  to {
+    grid-template-rows: 1fr;
+    margin-top: 1rem;
+    opacity: 1;
+    overflow: hidden;
+    transform: none;
+  }
+}
