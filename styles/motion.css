@@ -32,8 +32,16 @@
 }
 
 @keyframes nav-pill-slide {
-  from { width: var(--pill-start-width); transform: translateX(var(--pill-start-x)); }
-  to { width: var(--pill-width); transform: translateX(var(--pill-x)); }
+  from {
+    width: var(--pill-start-width);
+    height: var(--pill-start-height);
+    transform: translate(var(--pill-start-x), var(--pill-start-y));
+  }
+  to {
+    width: var(--pill-width);
+    height: var(--pill-height);
+    transform: translate(var(--pill-x), var(--pill-y));
+  }
 }
 
 @keyframes nav-label-leave {

@@ -1,7 +1,7 @@
 (() => {
-  const sections = ['index.html', 'about.html', 'projects.html'];
+  const sections = ['index.html', 'about.html', 'dashboard.html', 'projects.html', 'upgrades.html', 'contact.html'];
   const directory = location.pathname.slice(0, location.pathname.lastIndexOf('/') + 1);
-  const storageKey = 'portfolio.page-navigation';
+  const storageKey = 'portfolio.page-navigation.v2';
   const root = document.documentElement;
   const current = sectionFor(new URL(location.href));
   let movePill;
@@ -51,14 +51,20 @@
     let source;
 
     function measurePill() {
-      const left = nav.getBoundingClientRect().left + nav.clientLeft;
+      const bar = nav.getBoundingClientRect();
+      const left = bar.left + nav.clientLeft;
+      const top = bar.top + nav.clientTop;
       const target = selected.getBoundingClientRect();
       const start = source?.getBoundingClientRect() ?? target;
 
       nav.style.setProperty('--pill-x', `${target.left - left}px`);
+      nav.style.setProperty('--pill-y', `${target.top - top}px`);
       nav.style.setProperty('--pill-width', `${target.width}px`);
+      nav.style.setProperty('--pill-height', `${target.height}px`);
       nav.style.setProperty('--pill-start-x', `${start.left - left}px`);
+      nav.style.setProperty('--pill-start-y', `${start.top - top}px`);
       nav.style.setProperty('--pill-start-width', `${start.width}px`);
+      nav.style.setProperty('--pill-start-height', `${start.height}px`);
     }
 
     movePill = (from) => {
@@ -77,6 +83,7 @@
     nav.classList.add('has-indicator');
     movePill(initialSection);
     const resize = new ResizeObserver(measurePill);
+    resize.observe(nav);
     for (const link of links) resize.observe(link);
   });
 

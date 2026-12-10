@@ -4,9 +4,12 @@ A personal portfolio for the SITE 1101 course at ADA University. It introduces m
 
 ## Structure
 
-- `index.html`: introduction and current interests.
-- `about.html`: education, academic results, future goals, and the optional Home Lab game.
-- `projects.html`: project descriptions, personal contributions, and videos.
+- `index.html`: introduction, highlights, and shortcuts to the profile and project garage.
+- `about.html`: driver profile and the optional Home Lab game.
+- `dashboard.html`: exam scores, teamwork, and learning progress.
+- `projects.html`: course projects, personal contributions, takeaways, and videos.
+- `upgrades.html`: planned builds and topics I want to learn.
+- `contact.html`: public contact links.
 - `styles/`: shared responsive styles.
 - `scripts/`: page-transition directions and the Home Lab drive, written in plain JavaScript.
 - `assets/`: site icons and public visual assets.
