@@ -194,6 +194,11 @@
     }
   }
 
+  function usesTrackFinish(url, main) {
+    return url.hash === '#server-pit-stop' && main.querySelector('#server-pit-stop') &&
+      typeof window.mountHomeLab === 'function' && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
+
   async function openPage(url, restore = false) {
     const next = sectionFor(url);
     const request = ++pending;
@@ -229,9 +234,7 @@
       document.querySelector('main#main').replaceWith(main);
       const needsAnchor = url.hash && (!restore || !scrollPositions.has(url.href));
       // Home Lab positions its finish on a painted track, not at its HTML layout offset.
-      const usesFinish = needsAnchor && url.hash === main.querySelector('[data-skip-drive]')?.hash &&
-        typeof window.mountHomeLab === 'function' && !matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (needsAnchor && !usesFinish) scrollToPage(url, main, restore);
+      if (needsAnchor && !usesTrackFinish(url, main)) scrollToPage(url, main, restore);
       mountPage(main);
       if (!needsAnchor) scrollToPage(url, main, restore);
       if (!restore && !url.hash) {
@@ -303,10 +306,7 @@
       scrollPositions.set(activeUrl, window.scrollY);
       activeUrl = url.href;
       const main = document.querySelector('main');
-      if (url.hash !== main.querySelector('[data-skip-drive]')?.hash ||
-          matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        scrollToPage(url, main, true);
-      }
+      if (!usesTrackFinish(url, main)) scrollToPage(url, main, true);
     }
   });
 

@@ -45,37 +45,55 @@
     </header>
 
     <div class="about-grid">
-      <section class="info-card">
-        <h2>Ubuntu home server</h2>
+      <section class="info-card upgrade-card upgrade-card--server">
+        <div class="upgrade-card__heading">
+          <h2>Ubuntu home server</h2>
+          <span class="upgrade-card__art" aria-hidden="true"><span class="upgrade-card__glyph"></span></span>
+        </div>
         <p>I plan to install Ubuntu Server on my ASUS TUF Gaming A15 (2020) and run it headless, without a desktop interface. I want to learn how to administer it over SSH from my home network and use systemd to check which services are running after a reboot.</p>
         <p>My first milestone is a shared folder with separate account permissions. I’ll test whether I can reach it from a second device and restore a file from a backup.</p>
       </section>
 
-      <section class="info-card">
-        <h2>Private media server</h2>
+      <section class="info-card upgrade-card upgrade-card--media">
+        <div class="upgrade-card__heading">
+          <h2>Private media server</h2>
+          <span class="upgrade-card__art" aria-hidden="true"><span class="upgrade-card__glyph"></span></span>
+        </div>
         <p>Once storage is working, I want to stream films from the laptop across my home network. I’ll compare containers such as MP4 and MKV separately from the video codecs inside them, since both can affect what a browser can play.</p>
         <p>My test is to play the same film on two devices and compare direct playback with transcoding, which converts the stream when a device can’t play it as is. I want to see how each affects CPU load and buffering.</p>
       </section>
 
-      <section class="info-card">
-        <h2>Film library in Python</h2>
+      <section class="info-card upgrade-card upgrade-card--library">
+        <div class="upgrade-card__heading">
+          <h2>Film library in Python</h2>
+          <span class="upgrade-card__art" aria-hidden="true"><span class="upgrade-card__glyph"></span></span>
+        </div>
         <p>I plan to use Python’s pathlib to scan the media folders and SQLite to store the catalog. Each entry would keep the file path apart from metadata such as the title, genre, and watched status.</p>
         <p>I’ll start with a command-line interface for searching and filtering. Then I want to test what happens when I rename or move a file and make sure a rescan doesn’t quietly duplicate entries or wipe my watched history.</p>
       </section>
 
-      <section class="info-card">
-        <h2>Watch-together website</h2>
+      <section class="info-card upgrade-card upgrade-card--watch">
+        <div class="upgrade-card__heading">
+          <h2>Watch-together website</h2>
+          <span class="upgrade-card__art" aria-hidden="true"><span class="upgrade-card__glyph"></span></span>
+        </div>
         <p>I want to build the interface with HTML, CSS, and JavaScript: a film browser, a viewing room, and controls for the HTML video player. The first prototype will work locally before I add another viewer.</p>
         <p>Next I’d like to give each room an ID and let a backend track the selected film, playback timestamp, and play or pause state. I want to try WebSockets for state updates and test whether a viewer who joins late or reconnects can catch up with the room.</p>
       </section>
 
-      <section class="info-card">
-        <h2>Networking and infrastructure</h2>
+      <section class="info-card upgrade-card upgrade-card--network">
+        <div class="upgrade-card__heading">
+          <h2>Networking and infrastructure</h2>
+          <span class="upgrade-card__art" aria-hidden="true"><span class="upgrade-card__glyph"></span></span>
+        </div>
         <p>The server gives me a reason to learn how devices find one another, what ports are used for, and how to tell whether a connection problem is in the browser, the network, or the service itself.</p>
       </section>
 
-      <section class="info-card">
-        <h2>Cybersecurity</h2>
+      <section class="info-card upgrade-card upgrade-card--security">
+        <div class="upgrade-card__heading">
+          <h2>Cybersecurity</h2>
+          <span class="upgrade-card__art" aria-hidden="true"><span class="upgrade-card__glyph"></span></span>
+        </div>
         <p>In the future, I want to specialize in cybersecurity. I’d use my own Ubuntu setup to practice the defensive basics: keeping services updated, limiting access, and reading logs to understand what changed when something stops working.</p>
       </section>
     </div>

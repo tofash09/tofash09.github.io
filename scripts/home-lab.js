@@ -16,7 +16,6 @@ window.mountHomeLab = function mountHomeLab(main) {
   const marks = [...route.querySelectorAll('[data-start], [data-waypoint], [data-road-end], [data-finish]')];
   const roadside = new Map([...route.querySelectorAll('[data-bend-after]')]
     .map(prop => [Number(prop.dataset.bendAfter), prop]));
-  const skipDrive = lab.querySelector('[data-skip-drive]');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const spriteLastFrame = 11;
   const scrollPerTrackPixel = 1.8;
@@ -206,13 +205,6 @@ window.mountHomeLab = function mountHomeLab(main) {
     reward.focus({ preventScroll: true });
   }
 
-  skipDrive.addEventListener('click', (event) => {
-    if (!geometry || reducedMotion.matches || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    if (location.hash !== skipDrive.hash) history.pushState(history.state, '', skipDrive.hash);
-    goToPitStop();
-  }, { signal });
-
   route.addEventListener('focusin', (event) => {
     const station = event.target.closest('[data-station]');
     if (!station || !geometry || reducedMotion.matches) return;
@@ -225,7 +217,7 @@ window.mountHomeLab = function mountHomeLab(main) {
   }, { signal });
 
   function followPitStopLink() {
-    if (location.hash === skipDrive.hash) goToPitStop();
+    if (location.hash === `#${reward.id}`) goToPitStop();
   }
 
   function restoreDrive(event) {

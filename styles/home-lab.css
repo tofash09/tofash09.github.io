@@ -8,28 +8,12 @@
   scroll-margin-top: 1rem;
 }
 
-.lab__header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: end;
-  justify-content: space-between;
-  gap: 0.9rem 1rem;
-  margin-bottom: 1.3rem;
-}
-
-.lab__header h2 {
-  font-size: clamp(1.5rem, 3vw, 2rem);
-  color: var(--accent);
-}
-
 .lab__drive-hint {
   display: none;
-  max-width: 44ch;
-  margin-top: 0.5rem;
+  margin-bottom: 1rem;
   color: var(--muted);
 }
 
-.lab__header .text-link { font-size: 0.9rem; }
 .lab.is-driving .lab__drive-hint { display: block; }
 
 .lab.is-driving .lab__runway {
@@ -82,7 +66,7 @@
   background: var(--bg);
 }
 
-.lab__card h3 {
+.lab__card h2 {
   font-size: clamp(1.5rem, 4vw, 2.55rem);
   letter-spacing: -0.015em;
 }
@@ -124,7 +108,7 @@
 
 .lab__reward .lab__card { background: var(--accent-sweep, var(--accent)); }
 .lab__reward .eyebrow { color: var(--accent-muted); }
-.lab__reward h3 { margin-top: 0.4rem; }
+.lab__reward h2 { margin-top: 0.4rem; }
 
 .lab__credits {
   margin-top: 0.75rem;
