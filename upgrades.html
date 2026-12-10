@@ -38,7 +38,7 @@
   <main id="main" class="wrap inner-page">
     <header class="page-intro upgrades-intro">
       <h1><span>Upgrades</span></h1>
-      <p>My next build starts with an old laptop. I want to turn it into an Ubuntu server, then build the film catalog and shared viewing site that will run on it.</p>
+      <p>My next build has four parts: a Linux host, a media service, a Python film catalog, and a website for watching together.</p>
       <div class="upgrade-tools" aria-hidden="true">
         <img src="assets/upgrade-tools.png" width="170" height="145" alt="">
       </div>
@@ -47,22 +47,26 @@
     <div class="about-grid">
       <section class="info-card">
         <h2>Ubuntu home server</h2>
-        <p>I want to install Ubuntu Linux on an old laptop and run it without relying on the desktop interface. The first milestone is a shared folder I can reach from another device on my home network. Then I want to test a backup by restoring a file, not just checking that the backup exists.</p>
+        <p>I plan to install Ubuntu Server on my ASUS TUF Gaming A15 (2020) and run it headless, without a desktop interface. I want to learn how to administer it over SSH from my home network and use systemd to check which services are running after a reboot.</p>
+        <p>My first milestone is a shared folder with separate account permissions. I’ll test whether I can reach it from a second device and restore a file from a backup.</p>
       </section>
 
       <section class="info-card">
         <h2>Private media server</h2>
-        <p>Once the storage works, I want to serve media from the laptop and test playback on more than one device. I’d like to see which formats work directly in a browser and which need converting before I try adding shared viewing.</p>
+        <p>Once storage is working, I want to stream films from the laptop across my home network. I’ll compare containers such as MP4 and MKV separately from the video codecs inside them, since both can affect what a browser can play.</p>
+        <p>My test is to play the same film on two devices and compare direct playback with transcoding, which converts the stream when a device can’t play it as is. I want to see how each affects CPU load and buffering.</p>
       </section>
 
       <section class="info-card">
         <h2>Film library in Python</h2>
-        <p>I want to write a program that scans a film folder and builds a catalog I can search by title or filter by genre and watched status. I’d start with a small command-line version, then learn SQLite to save the catalog and handle cases like a film being renamed or moved.</p>
+        <p>I plan to use Python’s pathlib to scan the media folders and SQLite to store the catalog. Each entry would keep the file path apart from metadata such as the title, genre, and watched status.</p>
+        <p>I’ll start with a command-line interface for searching and filtering. Then I want to test what happens when I rename or move a file and make sure a rescan doesn’t quietly duplicate entries or wipe my watched history.</p>
       </section>
 
       <section class="info-card">
         <h2>Watch-together website</h2>
-        <p>I want to build the front end in HTML, CSS, and JavaScript: a browsable film library, a viewing room, and playback controls. My first version can be local. Once the interface works, I want to learn how a backend can share the room’s playback position and play or pause state across devices.</p>
+        <p>I want to build the interface with HTML, CSS, and JavaScript: a film browser, a viewing room, and controls for the HTML video player. The first prototype will work locally before I add another viewer.</p>
+        <p>Next I’d like to give each room an ID and let a backend track the selected film, playback timestamp, and play or pause state. I want to try WebSockets for state updates and test whether a viewer who joins late or reconnects can catch up with the room.</p>
       </section>
 
       <section class="info-card">
