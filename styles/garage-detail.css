@@ -138,6 +138,7 @@
   background: url("../assets/lab/mcqueen-directions.png") no-repeat calc(9 * 100% / 11) 0 / 1200% 100%;
   filter: drop-shadow(0 0.45rem #10080da6);
   image-rendering: pixelated;
+  transform: scaleX(-1);
   content: '';
 }
 
@@ -164,7 +165,9 @@
 
   .garage-detail__car::after {
     width: 86%;
+    background-position-x: 100%;
     filter: drop-shadow(0 2px #10080da6);
+    transform: none;
   }
 }
 

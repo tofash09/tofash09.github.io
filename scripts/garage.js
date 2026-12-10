@@ -14,8 +14,10 @@ window.mountGarage = function mountGarage(main) {
   const garagePath = location.pathname;
   const events = new AbortController();
   const { signal } = events;
+  const spriteLastFrame = 11;
   let selected;
-  let nextDrive = 0;
+  let driveFrame;
+  let carHeading = 0;
   let returningFromHistory = false;
 
   const links = [...destinations.querySelectorAll('[data-garage-project]')];
@@ -48,36 +50,87 @@ window.mountGarage = function mountGarage(main) {
   }
 
   function clearRoute() {
+    cancelAnimationFrame(driveFrame);
+    driveFrame = undefined;
+    carHeading = 0;
     selected?.classList.remove('is-selected');
-    workshop.classList.remove('is-driving');
-    for (const variable of ['--garage-car-x', '--garage-car-y', '--garage-car-scale']) {
+    for (const variable of ['--garage-car-x', '--garage-car-y', '--garage-car-scale',
+      '--garage-car-frame', '--garage-car-facing']) {
       car.style.removeProperty(variable);
     }
   }
 
+  function cubic(start, bendOut, bendIn, end, t) {
+    const u = 1 - t;
+    return u ** 3 * start + 3 * u * u * t * bendOut + 3 * u * t * t * bendIn + t ** 3 * end;
+  }
+
+  function tangent(start, bendOut, bendIn, end, t) {
+    const u = 1 - t;
+    return 3 * u * u * (bendOut - start) + 6 * u * t * (bendIn - bendOut) + 3 * t * t * (end - bendIn);
+  }
+
   function driveTo(link) {
-    const drive = ++nextDrive;
+    cancelAnimationFrame(driveFrame);
     selected?.classList.remove('is-selected');
     selected = link;
     selected.classList.add('is-selected');
-    workshop.classList.add('is-driving');
-
+    if (reducedMotion.matches) {
+      openProject(link, true);
+      return;
+    }
     const bounds = workshop.getBoundingClientRect();
     const target = link.getBoundingClientRect();
+    const current = car.getBoundingClientRect();
+    const startX = current.left + current.width / 2 - bounds.left;
+    const startY = current.top + current.height / 2 - bounds.top;
+    const startScale = Number(car.style.getPropertyValue('--garage-car-scale')) || 1;
     const scale = 0.56;
-    const x = target.left + target.width / 2 - bounds.left;
-    const y = Math.min(bounds.height * 0.86,
+    const endX = target.left + target.width / 2 - bounds.left;
+    const endY = Math.min(bounds.height * 0.75,
       destinations.getBoundingClientRect().bottom - bounds.top + car.offsetHeight * scale / 2 + 12);
-    car.style.setProperty('--garage-car-x', `${x / bounds.width * 100}%`);
-    car.style.setProperty('--garage-car-y', `${y / bounds.height * 100}%`);
-    car.style.setProperty('--garage-car-scale', scale);
+    const turnSpace = Math.max(0, Math.min(72, (startY - endY) * 0.38));
+    const bendX = startX + Math.sin(carHeading) * turnSpace;
+    const bendY = startY - Math.cos(carHeading) * turnSpace;
+    const approachY = endY + turnSpace;
+    const duration = 630 + Math.min(320, Math.abs(endX - startX) * 1.25);
+    let started;
 
-    // Wait for the actual drive rather than imposing a separate delay in reduced motion.
-    getComputedStyle(car).left;
-    const travel = car.getAnimations().filter(animation => animation.transitionProperty);
-    Promise.allSettled(travel.map(animation => animation.finished)).then(() => {
-      if (!signal.aborted && drive === nextDrive) openProject(link, true);
-    });
+    function steer(now) {
+      if (signal.aborted) return;
+      started ??= now;
+      const elapsed = now - started;
+      if (reducedMotion.matches) {
+        driveFrame = undefined;
+        openProject(link, true);
+        return;
+      }
+
+      const progress = Math.min(1, elapsed / duration);
+      const t = progress * progress * (3 - 2 * progress);
+      const x = cubic(startX, bendX, endX, endX, t);
+      const y = cubic(startY, bendY, approachY, endY, t);
+      const dx = tangent(startX, bendX, endX, endX, t);
+      const dy = tangent(startY, bendY, approachY, endY, t);
+      if (progress === 1) carHeading = 0;
+      else if (dx || dy) carHeading = Math.atan2(dx, -dy);
+      const pose = Math.round(Math.abs(carHeading) * spriteLastFrame / Math.PI);
+      const facing = carHeading < 0 && pose > 0 && pose < spriteLastFrame ? -1 : 1;
+
+      car.style.setProperty('--garage-car-x', `${x / bounds.width * 100}%`);
+      car.style.setProperty('--garage-car-y', `${y / bounds.height * 100}%`);
+      car.style.setProperty('--garage-car-scale', startScale + (scale - startScale) * t);
+      car.style.setProperty('--garage-car-frame', pose);
+      car.style.setProperty('--garage-car-facing', facing);
+      if (elapsed >= duration + 85) {
+        driveFrame = undefined;
+        openProject(link, true);
+      } else {
+        driveFrame = requestAnimationFrame(steer);
+      }
+    }
+
+    driveFrame = requestAnimationFrame(steer);
   }
 
   destinations.addEventListener('click', event => {
@@ -147,6 +200,7 @@ window.mountGarage = function mountGarage(main) {
 
   return () => {
     events.abort();
+    cancelAnimationFrame(driveFrame);
     if (dialog.open) dialog.close();
   };
 };

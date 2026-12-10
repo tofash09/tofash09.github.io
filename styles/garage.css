@@ -152,7 +152,9 @@
   position: absolute;
   inset: 0;
   background: url("../assets/lab/mcqueen-directions.png") no-repeat 0 0 / 1200% 100%;
+  background-position-x: calc(var(--garage-car-frame, 0) * 100% / 11);
   image-rendering: pixelated;
+  transform: scaleX(var(--garage-car-facing, 1));
   content: '';
 }
 
@@ -189,15 +191,6 @@
 
 .garage-fallback[hidden] {
   display: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .garage-workshop.is-driving .garage-workshop__car {
-    transition:
-      left 660ms cubic-bezier(0.35, 0, 0.3, 1),
-      top 660ms cubic-bezier(0.35, 0, 0.3, 1),
-      transform 660ms cubic-bezier(0.35, 0, 0.3, 1);
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
