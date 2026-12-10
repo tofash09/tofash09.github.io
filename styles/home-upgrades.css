@@ -1,0 +1,78 @@
+.home .bento-card--lab {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: center;
+  gap: clamp(0.9rem, 2vw, 1.75rem);
+}
+
+.home-laptop {
+  min-width: 0;
+}
+
+.home-laptop__photo {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border: 1px solid #5c342d4d;
+  border-radius: 0.95rem;
+  background: #301a23;
+}
+
+.home-laptop__photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0.55rem;
+  object-fit: contain;
+  color: #fff4e9;
+  font-size: 0.8125rem;
+}
+
+.home-laptop figcaption {
+  display: grid;
+  gap: 0.1rem;
+  margin-top: 0.55rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.home-laptop figcaption a {
+  color: var(--ink);
+  font-weight: 800;
+  text-underline-offset: 0.18em;
+}
+
+@media (max-width: 56rem) {
+  .home .bento-card--lab { grid-template-columns: minmax(0, 1fr); }
+  .home-laptop { width: min(100%, 24rem); }
+}
+
+.course-progress {
+  display: grid;
+  gap: 0.4rem;
+  margin-top: 1rem;
+}
+
+.course-progress label {
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.course-progress progress {
+  display: block;
+  width: 100%;
+  height: 0.5rem;
+  overflow: hidden;
+  appearance: none;
+  border: 0;
+  border-radius: 999px;
+  background: #201318;
+  accent-color: var(--accent);
+}
+
+.course-progress progress::-webkit-progress-bar { background: #201318; }
+.course-progress progress::-webkit-progress-value { border-radius: 999px; background: var(--accent); }
+.course-progress progress::-moz-progress-bar { border-radius: 999px; background: var(--accent); }
