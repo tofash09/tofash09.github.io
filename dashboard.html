@@ -7,6 +7,7 @@
   <title>Dashboard — Tofig Mammadov</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles/site.css">
+  <link rel="stylesheet" href="styles/dashboard-upgrades.css">
   <link rel="stylesheet" href="styles/motion.css">
   <script src="scripts/navigation.js"></script>
 </head>
@@ -33,7 +34,7 @@
   </header>
 
   <main id="main" class="wrap inner-page">
-    <header class="page-intro">
+    <header class="page-intro dashboard-intro">
       <h1><span>Dashboard</span></h1>
       <p>My academic results, the projects I’ve led, and what I’m working on now.</p>
     </header>
@@ -41,10 +42,16 @@
     <div class="about-grid">
       <section class="info-card">
         <h2>Test scores</h2>
-        <dl class="detail-list detail-list--scores">
+        <dl class="detail-list detail-list--scores dashboard-scores">
           <div>
             <dt>SAT</dt>
-            <dd><strong>1490</strong><span>Math 790 · Reading and Writing 700</span></dd>
+            <dd>
+              <strong>1490</strong>
+              <dl class="sat-breakdown">
+                <div><dt>Math</dt><dd>790</dd></div>
+                <div><dt>Reading and Writing</dt><dd>700</dd></div>
+              </dl>
+            </dd>
           </div>
           <div>
             <dt>IELTS</dt>
