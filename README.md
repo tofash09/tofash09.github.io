@@ -7,7 +7,7 @@ A personal portfolio for the SITE 1101 course at ADA University. It introduces m
 - `index.html`: introduction, highlights, and shortcuts to the profile and project garage.
 - `about.html`: driver profile and the optional Home Lab game.
 - `dashboard.html`: exam scores, teamwork, and learning progress.
-- `projects.html`: course projects, personal contributions, takeaways, and videos.
+- `projects.html`: an interactive garage for exploring the three projects, with their contributions, takeaways, and videos. The project list is still readable without JavaScript.
 - `upgrades.html`: planned builds and topics I want to learn.
 - `contact.html`: public contact links.
 - `styles/`: shared responsive styles.

@@ -395,7 +395,8 @@
   49% { transform: translate(45%, 34%); }
   57% { transform: translate(20%, 32%); }
   72% { transform: translate(4%, 21%) scale(0.97); }
-  to { transform: scale(0.9); }
+  86% { transform: scale(0.9); opacity: 1; }
+  to { transform: translateY(-15%) scale(0.63); opacity: 0; }
 }
 
 @keyframes turn-into-pixel-garage {

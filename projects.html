@@ -9,10 +9,13 @@
   <link rel="stylesheet" href="styles/site.css">
   <link rel="stylesheet" href="styles/projects.css">
   <link rel="stylesheet" href="styles/pixel-scenes.css">
+  <link rel="stylesheet" href="styles/garage.css">
+  <link rel="stylesheet" href="styles/garage-detail.css">
   <link rel="stylesheet" href="styles/motion.css">
   <script src="scripts/navigation.js"></script>
   <script src="scripts/lab-effects.js" defer></script>
   <script src="scripts/home-lab.js" defer></script>
+  <script src="scripts/garage.js" defer></script>
 </head>
 <body class="projects-page">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -37,25 +40,56 @@
   </header>
 
   <main id="main" class="wrap inner-page projects-layout">
-    <header class="page-intro pixel-intro">
-      <div class="pixel-intro__copy">
-        <p class="eyebrow">SITE 1101 · Team 20</p>
-        <h1>Project <span>Garage</span></h1>
-        <p>I led Team 20 on all three projects. Here’s what we worked on, what I contributed, and what I took away from each one.</p>
-      </div>
-      <figure class="pixel-scene pixel-scene--garage" role="img" aria-label="Pixel-art Lightning McQueen turning into a desert garage and parking with his rear facing out.">
-        <span class="pixel-scene__horizon"></span>
-        <span class="pixel-scene__floor"></span>
-        <div class="pixel-bay"><span class="pixel-bay__opening"></span></div>
-        <span class="pixel-scene__car">
-          <span class="pixel-scene__tire pixel-scene__tire--front"></span>
-          <span class="pixel-scene__tire pixel-scene__tire--rear"></span>
-        </span>
-        <span class="pixel-scene__cheer" aria-hidden="true">Ka-chow!</span>
-      </figure>
+    <header class="page-intro garage-intro">
+      <p class="eyebrow">SITE 1101 · Team 20</p>
+      <h1>Project <span>Garage</span></h1>
+      <p>I led Team 20 on all three projects. Pick a project to see what we built and what I learned.</p>
     </header>
 
-    <div class="project-list">
+    <section class="garage-stage" data-garage aria-label="Garage project selection" hidden>
+      <div class="garage-workshop">
+        <span class="garage-workshop__floor" aria-hidden="true"></span>
+        <div class="garage-workshop__projects">
+          <a class="garage-project" data-garage-project="logic-gates" href="#logic-gates">
+            <img src="assets/project-logic-gates.jpg" width="1080" height="720" alt="">
+            <span>How Does Hardware Work?</span>
+          </a>
+          <a class="garage-project" data-garage-project="hour-of-code" href="#hour-of-code">
+            <img src="assets/project-hour-of-code.jpg" width="1080" height="720" alt="">
+            <span>Hour of Code</span>
+          </a>
+          <a class="garage-project" data-garage-project="robotics" href="#robotics">
+            <img src="assets/project-ev3.jpg" width="1080" height="720" alt="">
+            <span>Robotics: CodeArt Line Follower</span>
+          </a>
+        </div>
+        <div class="garage-workshop__car" data-garage-car aria-hidden="true"></div>
+      </div>
+      <div class="garage-stage__arrival" data-garage-arrival aria-hidden="true">
+        <figure class="pixel-scene pixel-scene--garage">
+          <span class="pixel-scene__horizon"></span>
+          <span class="pixel-scene__floor"></span>
+          <div class="pixel-bay"><span class="pixel-bay__opening"></span></div>
+          <span class="pixel-scene__car">
+            <span class="pixel-scene__tire pixel-scene__tire--front"></span>
+            <span class="pixel-scene__tire pixel-scene__tire--rear"></span>
+          </span>
+          <span class="pixel-scene__cheer">Ka-chow!</span>
+        </figure>
+      </div>
+    </section>
+
+    <dialog class="garage-detail" data-garage-dialog aria-label="Project details">
+      <div class="garage-detail__shell">
+        <header class="garage-detail__header">
+          <button class="button button--secondary garage-detail__back" type="button" data-garage-back autofocus>Back to Garage</button>
+        </header>
+        <div class="garage-detail__content" data-garage-detail></div>
+        <div class="garage-detail__car" aria-hidden="true"></div>
+      </div>
+    </dialog>
+
+    <div class="project-list garage-fallback" data-garage-fallback>
       <article class="project" id="logic-gates">
         <figure class="project__media">
           <img src="assets/project-logic-gates.jpg" width="1080" height="720" alt="A solderless breadboard with jumper wires, resistors, transistors, and colored LEDs." fetchpriority="high">

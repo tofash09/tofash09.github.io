@@ -176,6 +176,8 @@
   function mountPage(main) {
     if (main.querySelector('#home-lab')) {
       unmount = window.mountHomeLab?.(main);
+    } else if (main.querySelector('[data-garage]')) {
+      unmount = window.mountGarage?.(main);
     }
   }
 

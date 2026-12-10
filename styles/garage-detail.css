@@ -1,0 +1,180 @@
+.garage-detail {
+  --detail-accent: #ffd365;
+  --detail-panel: #31191e;
+  --detail-floor: #26171c;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  background: #1b1013;
+  color: var(--ink);
+}
+
+.garage-detail[data-project="logic-gates"] {
+  --detail-accent: #ff9c8e;
+  --detail-panel: #351d23;
+}
+
+.garage-detail[data-project="hour-of-code"] {
+  --detail-accent: #ffc29b;
+  --detail-panel: #33211a;
+}
+
+.garage-detail[data-project="robotics"] {
+  --detail-accent: #ffda88;
+  --detail-panel: #2d2118;
+}
+
+.garage-detail::backdrop { background: #120a0e; }
+
+.garage-detail__shell {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(13rem, 1fr);
+  grid-template-areas: "header header" "content car";
+  grid-template-rows: auto 1fr;
+  align-items: start;
+  gap: clamp(0.8rem, 3vw, 2rem);
+  width: min(75rem, calc(100% - 3rem));
+  min-height: 100%;
+  margin-inline: auto;
+  padding-bottom: clamp(1rem, 4vw, 3rem);
+}
+
+.garage-detail__header {
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  grid-area: header;
+  min-height: 4.75rem;
+  padding-block: 0.8rem;
+  border-bottom: 1px solid var(--line);
+  background: #1b1013;
+}
+
+.garage-detail__back {
+  gap: 0.55rem;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.garage-detail__back::before {
+  display: block;
+  width: 0.45rem;
+  height: 0.45rem;
+  transform: rotate(45deg);
+  border: solid var(--detail-accent);
+  border-width: 0 0 2px 2px;
+  content: '';
+}
+
+.garage-detail__content {
+  grid-area: content;
+  min-width: 0;
+}
+
+.garage-detail .garage-detail__content .project {
+  grid-template-columns: minmax(0, 1fr);
+  background: var(--detail-panel);
+}
+
+.garage-detail .garage-detail__content .project__media {
+  margin: 0.7rem 0.7rem 0;
+  background: #24161d;
+}
+
+.garage-detail__content .project__media img {
+  max-height: clamp(13rem, 36vh, 24rem);
+  object-fit: cover;
+}
+
+.garage-detail .garage-detail__content .eyebrow { color: var(--detail-accent); }
+
+.garage-detail__content .project__body h2 {
+  font-size: clamp(2.05rem, 4.2vw, 3.35rem);
+  overflow-wrap: anywhere;
+}
+
+.garage-detail__car {
+  position: sticky;
+  top: 5.75rem;
+  display: grid;
+  grid-area: car;
+  justify-items: center;
+  align-items: end;
+  isolation: isolate;
+  overflow: hidden;
+  aspect-ratio: 1.18;
+  padding-bottom: 10%;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background:
+    linear-gradient(90deg, #140e13 0 8%, transparent 8% 92%, #140e13 92%),
+    linear-gradient(#24161d 0 56%, #42313b 56% 57%, var(--detail-floor) 57%);
+}
+
+.garage-detail__car::before {
+  position: absolute;
+  z-index: -1;
+  inset: 12% 12% auto;
+  height: 38%;
+  border-top: 3px solid var(--detail-accent);
+  background:
+    repeating-linear-gradient(0deg, #2b1e25 0 1px, #291923 1px 9px);
+  box-shadow: 0 -0.35rem 1.15rem #ffd3651c;
+  content: '';
+}
+
+.garage-detail__car::after {
+  width: 74%;
+  aspect-ratio: 4 / 3;
+  background: url("../assets/lab/mcqueen-directions.png") no-repeat calc(9 * 100% / 11) 0 / 1200% 100%;
+  filter: drop-shadow(0 0.45rem #10080da6);
+  image-rendering: pixelated;
+  content: '';
+}
+
+@media (max-width: 43rem) {
+  .garage-detail__shell {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "header" "content";
+    width: calc(100% - 2rem);
+  }
+
+  .garage-detail__header { padding-inline-end: 6.25rem; }
+
+  .garage-detail__car {
+    z-index: 3;
+    top: 0.6rem;
+    grid-area: header;
+    justify-self: end;
+    width: 5.75rem;
+    aspect-ratio: 1.5;
+    padding-bottom: 0;
+    border-radius: 0.65rem;
+    pointer-events: none;
+  }
+
+  .garage-detail__car::after {
+    width: 86%;
+    filter: drop-shadow(0 2px #10080da6);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .garage-detail[open] .garage-detail__content {
+    animation: reveal-garage-detail 300ms var(--ease-out, ease-out) both;
+  }
+}
+
+@keyframes reveal-garage-detail {
+  from { opacity: 0; transform: translateY(0.7rem); }
+  to { opacity: 1; transform: none; }
+}

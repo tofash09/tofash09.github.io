@@ -1,0 +1,207 @@
+.projects-layout {
+  padding-top: clamp(1.6rem, 4vh, 2.8rem);
+}
+
+.garage-intro {
+  margin-bottom: clamp(1rem, 2.6vh, 1.55rem);
+}
+
+.garage-intro h1 {
+  margin-block: 0.25rem 0.6rem;
+  font-size: clamp(3rem, 7vw, 5.8rem);
+}
+
+.garage-stage {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid #8c6453;
+  border-radius: var(--radius);
+  background: #241923;
+  box-shadow: 0 1.25rem 3rem #120a10aa;
+}
+
+.garage-workshop {
+  position: relative;
+  isolation: isolate;
+  min-height: clamp(19rem, 39vw, 31rem);
+  padding: clamp(2rem, 4.2vw, 3.8rem) clamp(0.45rem, 8vw, 6.9rem) clamp(7.5rem, 15vw, 13rem);
+  background:
+    radial-gradient(ellipse at 50% 4%, #94614a 0, transparent 60%),
+    repeating-linear-gradient(0deg, #39262d 0 2px, transparent 2px 1.4rem),
+    #2f212c;
+}
+
+.garage-workshop::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #201823 0 2%, #342630 2% 7%, #49343a 7% 9%, #251d29 9% 91%, #49343a 91% 93%, #342630 93% 98%, #201823 98%);
+  clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, 9% 12%, 9% 54%, 91% 54%, 91% 12%, 9% 12%);
+  content: '';
+}
+
+.garage-workshop::after {
+  position: absolute;
+  z-index: -1;
+  inset: clamp(0.55rem, 2vw, 1.45rem) 28% auto;
+  height: clamp(0.2rem, 0.6vw, 0.45rem);
+  border-inline: 0.35rem solid #5d433e;
+  background: repeating-linear-gradient(90deg, #ffe2ac 0 28%, #79594d 28% 34%);
+  box-shadow: 0 -0.22rem #5d433e, 0 0.55rem 2rem #e5a45c9e;
+  content: '';
+}
+
+.garage-workshop__floor {
+  position: absolute;
+  z-index: -1;
+  inset: 52% 0 0;
+  overflow: hidden;
+  clip-path: polygon(8% 0, 92% 0, 100% 100%, 0 100%);
+  background: linear-gradient(#6f514d 0 3px, #4b383e 3px 32%, #302330 100%);
+}
+
+.garage-workshop__floor::before {
+  position: absolute;
+  inset: 0 -58% -40%;
+  transform: perspective(22rem) rotateX(37deg);
+  transform-origin: center top;
+  background:
+    repeating-linear-gradient(90deg, #a17b684d 0 1px, transparent 1px 12%),
+    repeating-linear-gradient(0deg, #ad82793b 0 1px, transparent 1px 1.15rem);
+  content: '';
+}
+
+.garage-workshop__floor::after {
+  position: absolute;
+  inset: 72% 0 auto;
+  height: 0.35rem;
+  background: repeating-linear-gradient(115deg, #bd865d 0 0.65rem, #2b202b 0.65rem 1.18rem);
+  box-shadow: 0 0.2rem #2a202a;
+  content: '';
+}
+
+.garage-workshop__projects {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.28rem, 2.2vw, 1.55rem);
+  max-width: 45rem;
+  margin-inline: auto;
+}
+
+.garage-project {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  padding: clamp(0.22rem, 1.1vw, 0.65rem);
+  border: 1px solid #8d695d;
+  border-radius: clamp(0.35rem, 1vw, 0.75rem);
+  background: #281e26;
+  box-shadow: 0 0.3rem #211722, 0 -0.3rem #644449;
+  color: #fff0d0;
+  text-decoration: none;
+}
+
+.garage-project:hover,
+.garage-project:focus-visible,
+.garage-project.is-selected {
+  border-color: #f3b86f;
+  outline: 2px solid #f3b86f;
+  outline-offset: 2px;
+  background: #52383b;
+}
+
+.garage-project img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.6;
+  border-radius: clamp(0.16rem, 0.6vw, 0.42rem);
+  object-fit: cover;
+}
+
+.garage-project span {
+  align-self: center;
+  padding: clamp(0.25rem, 1.15vw, 0.62rem) 0 0.1rem;
+  font: 700 clamp(0.82rem, 2.25vw, 1.54rem)/1.04 var(--display);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.garage-workshop__car {
+  position: absolute;
+  z-index: 1;
+  left: var(--garage-car-x, 50%);
+  top: var(--garage-car-y, 80%);
+  width: clamp(8rem, 29vw, 17.5rem);
+  aspect-ratio: 4 / 3;
+  transform: translate(-50%, -50%) scale(var(--garage-car-scale, 1));
+  transform-origin: center;
+  pointer-events: none;
+}
+
+.garage-workshop__car::before {
+  position: absolute;
+  inset: 67% 13% 10%;
+  border-radius: 50%;
+  background: #1e151f99;
+  content: '';
+}
+
+.garage-workshop__car::after {
+  position: absolute;
+  inset: 0;
+  background: url("../assets/lab/mcqueen-directions.png") no-repeat 0 0 / 1200% 100%;
+  image-rendering: pixelated;
+  content: '';
+}
+
+.garage-stage__arrival {
+  position: absolute;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  inset: 0;
+  container-type: size;
+  padding: clamp(0.4rem, 3vw, 2.2rem);
+  visibility: hidden;
+  background: #291c26;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 360ms ease, visibility 360ms ease;
+}
+
+.garage-stage__arrival .pixel-scene--garage {
+  width: min(100%, 50rem);
+  width: min(100%, 50rem, 183cqh);
+}
+
+.is-garage-arriving .garage-stage__arrival {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+  transition: none;
+}
+
+.garage-fallback {
+  margin-top: clamp(1.8rem, 5vw, 3.4rem);
+}
+
+.garage-fallback[hidden] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .garage-workshop.is-driving .garage-workshop__car {
+    transition:
+      left 660ms cubic-bezier(0.35, 0, 0.3, 1),
+      top 660ms cubic-bezier(0.35, 0, 0.3, 1),
+      transform 660ms cubic-bezier(0.35, 0, 0.3, 1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .garage-stage__arrival {
+    display: none;
+  }
+}
