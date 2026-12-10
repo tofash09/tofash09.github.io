@@ -7,9 +7,11 @@
     --slide-x: 0px;
     --slide-y: clamp(1rem, 5vh, 2.75rem);
     --slide-distance: 2.35rem;
+    --slide-opacity: 0.4;
     animation: page-slide-in 450ms var(--ease-out);
   }
 
+  [data-live-navigation] main { --slide-opacity: 0.8; }
   [data-page-motion="right"] main { --slide-x: calc(-1 * var(--slide-distance)); --slide-y: 0px; }
   [data-page-motion="left"] main { --slide-x: var(--slide-distance); --slide-y: 0px; }
   [data-page-motion="none"] main { animation: none; }
@@ -56,7 +58,7 @@
 
 @keyframes page-slide-in {
   from {
-    opacity: 0.4;
+    opacity: var(--slide-opacity);
     transform: translate(var(--slide-x), var(--slide-y));
   }
   to {

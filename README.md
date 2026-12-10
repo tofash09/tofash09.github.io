@@ -16,12 +16,14 @@ A personal portfolio for the SITE 1101 course at ADA University. It introduces m
 
 ## Preview
 
-Open `index.html` in a browser, or serve this directory with a local static server. No build step is required. For GitHub Pages, publish the repository root from the selected publishing branch.
+Open `index.html` in a browser, or serve this directory with a local static server. No build step is required. The site preloads the sections and changes the content in place; browsers that restrict local file requests fall back to regular page links. For GitHub Pages, publish the repository root from the selected publishing branch.
 
 The course handout and AI conversation are not part of the public site. The conversation is a separate course submission.
 
 The three project images are AI-generated illustrations, not photographs of Team 20’s work. The video links point to the actual projects. The home-page portrait is my own photo.
 
-On the About page, scrolling drives Lightning McQueen past three Home Lab checkpoints. The road continues past the third stop to the home-server plan. With reduced motion or JavaScript disabled, the checkpoints and the plan are readable in order without the animated drive.
+On the About page, scrolling drives Lightning McQueen down the left side while the six Driver Profile panels open on the right. The road finishes at the home-server plan. With reduced motion or JavaScript disabled, the profile and the plan are readable in order without the animated drive.
 
 The Lightning McQueen pixel sprite is by **BRANDO_247**, credited on the supplied sprite sheet. The site uses cropped directional frames from that sheet.
+
+The supplied Scorpion pixel sprite is by **@HANPNGUYEN13**.
