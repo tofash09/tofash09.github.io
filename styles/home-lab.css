@@ -47,7 +47,7 @@
 }
 
 .lab__route {
-  --station-lane: clamp(3.95rem, 15%, 10rem);
+  --station-lane: clamp(4.55rem, 15%, 10rem);
   --road-width: clamp(2.25rem, 6.5vw, 3.65rem);
   position: relative;
   isolation: isolate;
@@ -94,8 +94,6 @@
 
 .lab__card .text-link { display: inline-block; margin-block-start: 0.65rem; }
 
-.lab__links { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
-
 .lab__interest {
   display: flex;
   align-items: center;
@@ -108,11 +106,11 @@
 .lab__interest p:not(.eyebrow) { margin-top: 0; }
 
 .lab__interest-sprite {
-  width: clamp(2.5rem, 8vw, 4.5rem);
+  width: clamp(1.5rem, 4vw, 2.25rem);
   height: auto;
   flex-shrink: 0;
   image-rendering: pixelated;
-  filter: drop-shadow(0 0 0.7rem #e3a23e4d);
+  filter: drop-shadow(0 0 0.35rem #e3a23e4d);
 }
 
 .lab__reward {
@@ -133,7 +131,7 @@
   font-size: 0.78rem;
 }
 
-.lab__map, .lab__pin, .lab__car,
+.lab__map, .lab__pin, .lab__car, .lab__roadside,
 .lab__start, .lab__runoff { display: none; }
 
 .is-driving .lab__station {
@@ -193,6 +191,49 @@
   stroke: #f9d97f;
   stroke-width: 2px;
   stroke-dasharray: 10 16;
+}
+
+.is-driving .lab__roadside {
+  position: absolute;
+  inset: 0 auto auto 0;
+  z-index: 2;
+  display: block;
+  width: clamp(0.9rem, 2.3vw, 1.65rem);
+  pointer-events: none;
+  filter: drop-shadow(2px 2px #1c1016a6);
+}
+
+.lab__roadside--sign { aspect-ratio: 4 / 5; }
+
+.lab__roadside--sign::before {
+  position: absolute;
+  inset: 34% 43% 0;
+  background: #b3a181;
+  content: '';
+}
+
+.lab__roadside--sign::after {
+  position: absolute;
+  inset: 0 0 32%;
+  clip-path: polygon(22% 0, 78% 0, 78% 13%, 100% 13%, 100% 87%, 78% 87%, 78% 100%, 22% 100%, 22% 87%, 0 87%, 0 13%, 22% 13%);
+  background:
+    linear-gradient(45deg, transparent 43%, #553526 43% 57%, transparent 57%) 27% 48% / 30% 35% no-repeat,
+    linear-gradient(-45deg, transparent 43%, #553526 43% 57%, transparent 57%) 67% 48% / 30% 35% no-repeat,
+    #f7c263;
+  content: '';
+}
+
+.lab__roadside--tree {
+  aspect-ratio: 4 / 5;
+  background: linear-gradient(90deg, #6e4032 50%, #4d2c28 50%) bottom center / 27% 34% no-repeat;
+}
+
+.lab__roadside--tree::before {
+  position: absolute;
+  inset: 0 0 23%;
+  clip-path: polygon(40% 0, 60% 0, 60% 17%, 75% 17%, 75% 31%, 85% 31%, 85% 53%, 100% 53%, 100% 81%, 83% 81%, 83% 100%, 17% 100%, 17% 81%, 0 81%, 0 53%, 15% 53%, 15% 31%, 25% 31%, 25% 17%, 40% 17%);
+  background: linear-gradient(90deg, #729260 51%, #4d714f 51%);
+  content: '';
 }
 
 .is-driving .lab__pin {

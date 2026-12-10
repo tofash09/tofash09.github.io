@@ -13,6 +13,8 @@ window.mountHomeLab = function mountHomeLab(main) {
   const stations = [...route.querySelectorAll('[data-station]')];
   const reward = route.querySelector('#server-pit-stop');
   const marks = [...route.querySelectorAll('[data-start], [data-waypoint], [data-road-end], [data-finish]')];
+  const roadside = new Map([...route.querySelectorAll('[data-bend-after]')]
+    .map(prop => [Number(prop.dataset.bendAfter), prop]));
   const skipDrive = lab.querySelector('[data-skip-drive]');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const spriteLastFrame = 11;
@@ -29,6 +31,25 @@ window.mountHomeLab = function mountHomeLab(main) {
   function curve(from, to) {
     const middle = (from.y + to.y) / 2;
     return ` C ${from.x} ${middle} ${to.x} ${middle} ${to.x} ${to.y}`;
+  }
+
+  function detour(from, to, prop, lane) {
+    const x = (from.x + to.x) / 2;
+    const y = (from.y + to.y) / 2;
+    const turn = prop.dataset.detour === 'right' ? 1 : -1;
+    const turnX = Math.max(lane.left, Math.min(lane.right, x + turn * 38));
+    const approach = Math.min(72, (to.y - from.y) * 0.28);
+    const shoulder = Math.min(36, (to.y - from.y) * 0.15);
+    const clearance = (lane.roadWidth + prop.offsetWidth) / 2 + 4;
+
+    prop.style.transform = `translate(${turnX - turn * clearance}px, ${y}px) translate(-50%, -50%)`;
+    return [
+      { x, y: y - approach },
+      { x: turnX, y: y - shoulder },
+      { x: turnX, y: y + shoulder },
+      { x, y: y + approach },
+      to,
+    ];
   }
 
   function lengthAtY(length, y) {
@@ -55,8 +76,23 @@ window.mountHomeLab = function mountHomeLab(main) {
 
     const [start, ...rest] = points;
     const finish = rest.at(-1);
+    const carClearance = car.offsetWidth / 2 + 4;
+    const lane = {
+      left: carClearance,
+      right: stations[0].querySelector('.lab__card').getBoundingClientRect().left - bounds.left - carClearance,
+      roadWidth: parseFloat(getComputedStyle(roadSurfaces[0]).strokeWidth) || car.offsetWidth,
+    };
     let road = `M ${start.x} ${start.y}`;
-    for (const [index, point] of rest.slice(0, -1).entries()) road += curve(points[index], point);
+
+    for (const [index, point] of rest.slice(0, -1).entries()) {
+      let previous = points[index];
+      const prop = roadside.get(index);
+      const segments = prop ? detour(previous, point, prop, lane) : [point];
+      for (const next of segments) {
+        road += curve(previous, next);
+        previous = next;
+      }
+    }
     road += ` L ${finish.x} ${finish.y}`;
 
     drivePath.setAttribute('d', road);
