@@ -47,8 +47,16 @@
         <span class="pit-box__floor"></span>
         <span class="pit-box__lift"></span>
         <div class="pit-box__body">
+          <svg class="pit-box__filters" width="0" height="0" aria-hidden="true" focusable="false">
+            <filter id="pit-box-scarlet" color-interpolation-filters="sRGB">
+              <feColorMatrix in="SourceGraphic" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  5 -5 0 0 -0.75" result="redMask"/>
+              <feColorMatrix in="SourceGraphic" values="1 0 0 0 0  -0.12 1.12 0 0 0  0.12 -0.12 1 0 0  0 0 0 1 0" result="scarlet"/>
+              <feComposite in="scarlet" in2="redMask" operator="in" result="paint"/>
+              <feComposite in="paint" in2="SourceGraphic" operator="over"/>
+            </filter>
+          </svg>
           <img src="assets/pit-stop/mcqueen-body.png" width="64" height="31" alt="">
-          <span class="pit-box__eyes" aria-hidden="true"></span>
+          <span class="pit-box__eyelid" aria-hidden="true"></span>
         </div>
         <div class="pit-box__guido" aria-hidden="true">
           <span class="pit-forklift__forks"></span>
