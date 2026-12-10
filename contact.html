@@ -41,11 +41,17 @@
         <h1>Pit <span>Stop</span></h1>
         <p>Get in touch about work opportunities, collaborations, or questions about my projects.</p>
       </div>
-      <figure class="pixel-scene pit-box" role="img" aria-label="Lightning McQueen with Guido in a service box. All four wheels are lined up on the floor.">
+      <figure class="pixel-scene pit-box" role="img" aria-label="Lightning McQueen being refueled in his number 95 stall on an open race pit lane, with Guido beside the fuel rig.">
+        <span class="pit-box__stands"></span>
         <span class="pit-box__wall"></span>
-        <span class="pit-box__light"></span>
-        <span class="pit-box__floor"></span>
-        <span class="pit-box__lift"></span>
+        <span class="pit-box__number">95</span>
+        <span class="pit-box__lane"></span>
+        <span class="pit-box__fuel-rig"></span>
+        <div class="pit-box__guido" aria-hidden="true">
+          <span class="pit-forklift__forks"></span>
+          <span class="pit-forklift__base"></span>
+          <span class="pit-forklift__cab"></span>
+        </div>
         <div class="pit-box__body">
           <svg class="pit-box__filters" width="0" height="0" aria-hidden="true" focusable="false">
             <filter id="pit-box-scarlet" color-interpolation-filters="sRGB">
@@ -55,20 +61,15 @@
               <feComposite in="paint" in2="SourceGraphic" operator="over"/>
             </filter>
           </svg>
-          <img src="assets/pit-stop/mcqueen-body.png" width="64" height="31" alt="">
+          <img class="pit-box__wheel pit-box__wheel--rear" src="assets/pit-stop/mcqueen-rear-wheel.png" width="12" height="10" alt="">
+          <img class="pit-box__wheel pit-box__wheel--front" src="assets/pit-stop/mcqueen-front-wheel.png" width="11" height="9" alt="">
+          <img class="pit-box__paint" src="assets/pit-stop/mcqueen-body.png" width="64" height="31" alt="">
           <span class="pit-box__eyelid" aria-hidden="true"></span>
         </div>
-        <div class="pit-box__guido" aria-hidden="true">
-          <span class="pit-forklift__forks"></span>
-          <span class="pit-forklift__base"></span>
-          <span class="pit-forklift__cab"></span>
-        </div>
-        <div class="pit-box__wheels" aria-hidden="true">
-          <img class="pit-box__wheel" src="assets/pit-stop/mcqueen-rear-wheel.png" width="12" height="10" alt="">
-          <img class="pit-box__wheel" src="assets/pit-stop/mcqueen-front-wheel.png" width="11" height="9" alt="">
-          <img class="pit-box__wheel" src="assets/pit-stop/mcqueen-rear-wheel.png" width="12" height="10" alt="">
-          <img class="pit-box__wheel" src="assets/pit-stop/mcqueen-front-wheel.png" width="11" height="9" alt="">
-        </div>
+        <svg class="pit-box__fuel-line" viewBox="0 0 320 175" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <path class="pit-fuel__hose" d="M56 95 V108 Q56 119 67 119 H91 Q104 119 104 105 V101 Q104 94 112 94 H130"/>
+          <path class="pit-fuel__nozzle" d="M127 94 H136"/>
+        </svg>
       </figure>
     </header>
 
