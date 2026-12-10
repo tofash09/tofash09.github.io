@@ -132,15 +132,43 @@
   content: '';
 }
 
-.garage-detail__car::after {
+.garage-detail__sprite {
+  position: relative;
   width: 74%;
   aspect-ratio: 4 / 3;
-  background: url("../assets/lab/mcqueen-directions.png") no-repeat calc(9 * 100% / 11) 0 / 1200% 100%;
   filter: drop-shadow(0 0.45rem #10080da6);
+}
+
+.garage-detail__sprite::before {
+  position: absolute;
+  inset: 0;
+  background: url("../assets/lab/mcqueen-directions.png") no-repeat calc(9 * 100% / 11) 0 / 1200% 100%;
   image-rendering: pixelated;
   transform: scaleX(-1);
   content: '';
 }
+
+.garage-detail__eye {
+  position: absolute;
+  /* Cover only the original pupil pixels and their existing white windshield. */
+  inset: calc(10 * 100% / 24) auto auto calc(9 * 100% / 32);
+  width: calc(6 * 100% / 32);
+  height: calc(3 * 100% / 24);
+  background: #fff;
+  clip-path: polygon(16.67% 0, 100% 0, 100% 100%, 0 100%, 0 33.33%, 16.67% 33.33%);
+  pointer-events: none;
+}
+
+.garage-detail__eye::after {
+  position: absolute;
+  inset: 0 auto auto 16.67%;
+  width: 33.33%;
+  height: 66.67%;
+  background: #002929;
+  content: '';
+}
+
+.garage-detail__eye--far { display: none; }
 
 @media (max-width: 43rem) {
   .garage-detail__shell {
@@ -163,17 +191,46 @@
     pointer-events: none;
   }
 
-  .garage-detail__car::after {
+  .garage-detail__sprite {
     width: 86%;
-    background-position-x: 100%;
     filter: drop-shadow(0 2px #10080da6);
+  }
+
+  .garage-detail__sprite::before {
+    background-position-x: 100%;
     transform: none;
   }
+
+  .garage-detail__eye {
+    inset: calc(7 * 100% / 24) auto auto calc(10 * 100% / 32);
+    width: calc(5 * 100% / 32);
+    height: calc(4 * 100% / 24);
+    clip-path: polygon(0 0, 60% 0, 60% 25%, 100% 25%, 100% 100%, 20% 100%, 20% 75%, 0 75%);
+  }
+
+  .garage-detail__eye::after {
+    inset: 25% auto auto 60%;
+    width: 40%;
+    height: 50%;
+  }
+
+  .garage-detail__eye--far {
+    display: block;
+    left: calc(17 * 100% / 32);
+    clip-path: polygon(40% 0, 100% 0, 100% 75%, 80% 75%, 80% 100%, 0 100%, 0 25%, 40% 25%);
+  }
+
+  .garage-detail__eye--far::after { left: 0; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .garage-detail[open] .garage-detail__content {
     animation: reveal-garage-detail 300ms var(--ease-out, ease-out) both;
+  }
+
+  .garage-detail__eye::after {
+    transform: translate(calc(var(--garage-gaze-x, 0) * 60%), calc(var(--garage-gaze-y, 0) * 40%));
+    transition: transform 110ms ease-out;
   }
 }
 

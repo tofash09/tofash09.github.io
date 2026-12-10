@@ -158,6 +158,69 @@
   content: '';
 }
 
+.garage-workshop__wheel {
+  position: absolute;
+  z-index: 1;
+  display: none;
+  width: var(--wheel-width);
+  height: var(--wheel-height);
+  left: var(--wheel-x);
+  top: var(--wheel-y);
+  overflow: hidden;
+  transform: translate(-50%, -50%);
+  border-radius: 34%;
+  pointer-events: none;
+}
+
+.garage-workshop__car.is-rolling .garage-workshop__wheel { display: block; }
+
+.garage-workshop__wheel::before {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(#503738 0 18%, #8c655b 18% 26%, #392b2c 26% 54%, #75524a 54% 65%, #422e31 65%);
+  opacity: 0.8;
+  transform: rotate(var(--garage-wheel-turn, 0rad));
+  content: '';
+}
+
+.garage-workshop__wheel[data-tread]::before {
+  border-radius: 0;
+  background: repeating-linear-gradient(0deg, transparent 0 2px, #896c64a6 2px 3px, #3327289e 3px 4px);
+  background-position-y: var(--garage-wheel-tread, 0px);
+  transform: none;
+}
+
+.garage-workshop__trail {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.garage-workshop__puff {
+  position: absolute;
+  width: clamp(0.55rem, 1.85vw, 1rem);
+  aspect-ratio: 1.6;
+  background: #cfc3b5;
+  clip-path: polygon(11% 25%, 34% 25%, 34% 0, 70% 0, 70% 23%, 88% 23%, 88% 41%, 100% 41%, 100% 77%, 79% 77%, 79% 100%, 22% 100%, 22% 82%, 0 82%, 0 45%, 11% 45%);
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .garage-workshop__puff { animation: garage-puff 610ms ease-out both; }
+}
+
+@keyframes garage-puff {
+  from {
+    opacity: 0.44;
+    transform: translate(-50%, -50%) scale(0.72);
+  }
+  to {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--puff-x)), calc(-50% + var(--puff-y))) scale(1.75);
+  }
+}
+
 .garage-stage__arrival {
   position: absolute;
   z-index: 3;

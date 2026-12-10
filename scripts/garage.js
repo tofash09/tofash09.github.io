@@ -7,16 +7,30 @@ window.mountGarage = function mountGarage(main) {
   const workshop = stage.querySelector('.garage-workshop');
   const destinations = workshop.querySelector('.garage-workshop__projects');
   const car = workshop.querySelector('[data-garage-car]');
+  const wheels = [...car.querySelectorAll('.garage-workshop__wheel')];
+  const trail = workshop.querySelector('[data-garage-trail]');
   const fallback = main.querySelector('[data-garage-fallback]');
   const detail = dialog.querySelector('[data-garage-detail]');
+  const detailCar = dialog.querySelector('.garage-detail__car');
+  const eye = detailCar.querySelector('.garage-detail__eye--near');
   const back = dialog.querySelector('[data-garage-back]');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const garagePath = location.pathname;
   const events = new AbortController();
   const { signal } = events;
-  const spriteLastFrame = 11;
+  // Tire centers in the atlas's 32 × 24 cells, before mirroring.
+  const tireCenters = [
+    [[6, 21], [26, 21]], [[6, 20], [24, 21]], [[6, 20], [22, 21]],
+    [[20.4, 20.1], [28.6, 17]], [[13, 20], [29, 17.5]], [[12.5, 20], [28, 18.5]],
+    [[6.5, 20], [24.5, 19]], [[6.1, 19], [25.1, 19]], [[5.6, 19], [22.1, 20]],
+    [[4.1, 18], [14.6, 20]], [[9.7, 21], [27, 21]], [[6.5, 21], [26.5, 21]],
+  ];
+  const spriteLastFrame = tireCenters.length - 1;
   let selected;
   let driveFrame;
+  let gazeFrame;
+  let pointer;
+  let wheelSpin = 0;
   let carHeading = 0;
   let returningFromHistory = false;
 
@@ -29,6 +43,28 @@ window.mountGarage = function mountGarage(main) {
     stage.classList.remove('is-garage-arriving');
     stage.classList.add('is-garage-entered');
     workshop.inert = false;
+  }
+
+  function queueGaze() {
+    if (!pointer || !dialog.open || reducedMotion.matches || gazeFrame !== undefined) return;
+    gazeFrame = requestAnimationFrame(() => {
+      gazeFrame = undefined;
+      if (!pointer || !dialog.open || reducedMotion.matches) return;
+
+      const target = eye.getBoundingClientRect();
+      const dx = pointer.x - target.left - target.width / 2;
+      const dy = pointer.y - target.top - target.height / 2;
+      const reach = Math.max(38, detailCar.clientWidth * 0.32, Math.hypot(dx, dy));
+      detailCar.style.setProperty('--garage-gaze-x', dx / reach);
+      detailCar.style.setProperty('--garage-gaze-y', dy / reach);
+    });
+  }
+
+  function resetGaze() {
+    cancelAnimationFrame(gazeFrame);
+    gazeFrame = undefined;
+    detailCar.style.removeProperty('--garage-gaze-x');
+    detailCar.style.removeProperty('--garage-gaze-y');
   }
 
   function openProject(link, recordVisit = false) {
@@ -47,15 +83,19 @@ window.mountGarage = function mountGarage(main) {
     detail.replaceChildren(article);
     if (!dialog.open) dialog.showModal();
     dialog.scrollTop = 0;
+    queueGaze();
   }
 
   function clearRoute() {
     cancelAnimationFrame(driveFrame);
     driveFrame = undefined;
     carHeading = 0;
+    wheelSpin = 0;
+    car.classList.remove('is-rolling');
+    trail.replaceChildren();
     selected?.classList.remove('is-selected');
     for (const variable of ['--garage-car-x', '--garage-car-y', '--garage-car-scale',
-      '--garage-car-frame', '--garage-car-facing']) {
+      '--garage-car-frame', '--garage-car-facing', '--garage-wheel-turn', '--garage-wheel-tread']) {
       car.style.removeProperty(variable);
     }
   }
@@ -70,6 +110,34 @@ window.mountGarage = function mountGarage(main) {
     return 3 * u * u * (bendOut - start) + 6 * u * t * (bendIn - bendOut) + 3 * t * t * (end - bendIn);
   }
 
+  function alignWheels(pose, facing) {
+    const endOn = pose < 3 || pose > 9;
+    for (const [index, wheel] of wheels.entries()) {
+      const [x, y] = tireCenters[pose][index];
+      wheel.toggleAttribute('data-tread', endOn);
+      wheel.style.setProperty('--wheel-x', `${(facing < 0 ? 32 - x : x) / 32 * 100}%`);
+      wheel.style.setProperty('--wheel-y', `${y / 24 * 100}%`);
+      wheel.style.setProperty('--wheel-width', endOn ? '11.5%' : '10.5%');
+      wheel.style.setProperty('--wheel-height', endOn ? '10.8%' : '16%');
+    }
+  }
+
+  function leavePuff(x, y, scale, bounds, spriteWidth) {
+    const noseX = Math.sin(carHeading);
+    const noseY = -Math.cos(carHeading);
+    const tail = spriteWidth * scale * 0.29;
+    const puff = document.createElement('span');
+    puff.className = 'garage-workshop__puff';
+    puff.style.left = `${(x - noseX * tail) / bounds.width * 100}%`;
+    puff.style.top = `${(y - noseY * tail * 0.42 + spriteWidth * scale * 0.13) / bounds.height * 100}%`;
+    puff.style.setProperty('--puff-x', `${-noseX * 12}px`);
+    puff.style.setProperty('--puff-y', `${-4 - noseY * 8}px`);
+    puff.addEventListener('animationend', () => puff.remove(), { once: true });
+    puff.addEventListener('animationcancel', () => puff.remove(), { once: true });
+    if (trail.children.length >= 10) trail.firstElementChild.remove();
+    trail.append(puff);
+  }
+
   function driveTo(link) {
     cancelAnimationFrame(driveFrame);
     selected?.classList.remove('is-selected');
@@ -82,6 +150,7 @@ window.mountGarage = function mountGarage(main) {
     const bounds = workshop.getBoundingClientRect();
     const target = link.getBoundingClientRect();
     const current = car.getBoundingClientRect();
+    const spriteWidth = car.offsetWidth;
     const startX = current.left + current.width / 2 - bounds.left;
     const startY = current.top + current.height / 2 - bounds.top;
     const startScale = Number(car.style.getPropertyValue('--garage-car-scale')) || 1;
@@ -95,6 +164,12 @@ window.mountGarage = function mountGarage(main) {
     const approachY = endY + turnSpace;
     const duration = 630 + Math.min(320, Math.abs(endX - startX) * 1.25);
     let started;
+    let lastX = startX;
+    let lastY = startY;
+    let distance = 0;
+    let nextPuff = 5;
+    let lastPose;
+    let lastFacing;
 
     function steer(now) {
       if (signal.aborted) return;
@@ -102,6 +177,8 @@ window.mountGarage = function mountGarage(main) {
       const elapsed = now - started;
       if (reducedMotion.matches) {
         driveFrame = undefined;
+        car.classList.remove('is-rolling');
+        trail.replaceChildren();
         openProject(link, true);
         return;
       }
@@ -116,12 +193,33 @@ window.mountGarage = function mountGarage(main) {
       else if (dx || dy) carHeading = Math.atan2(dx, -dy);
       const pose = Math.round(Math.abs(carHeading) * spriteLastFrame / Math.PI);
       const facing = carHeading < 0 && pose > 0 && pose < spriteLastFrame ? -1 : 1;
+      const drawnScale = startScale + (scale - startScale) * t;
+      const step = Math.hypot(x - lastX, y - lastY);
 
       car.style.setProperty('--garage-car-x', `${x / bounds.width * 100}%`);
       car.style.setProperty('--garage-car-y', `${y / bounds.height * 100}%`);
-      car.style.setProperty('--garage-car-scale', startScale + (scale - startScale) * t);
+      car.style.setProperty('--garage-car-scale', drawnScale);
       car.style.setProperty('--garage-car-frame', pose);
       car.style.setProperty('--garage-car-facing', facing);
+      if (progress < 1 && step > 0) {
+        if (pose !== lastPose || facing !== lastFacing) alignWheels(pose, facing);
+        lastPose = pose;
+        lastFacing = facing;
+        car.classList.add('is-rolling');
+        distance += step;
+        wheelSpin = (wheelSpin + step / Math.max(3, spriteWidth * drawnScale * 0.064)) % (Math.PI * 2);
+        car.style.setProperty('--garage-wheel-turn', `${wheelSpin * facing}rad`);
+        car.style.setProperty('--garage-wheel-tread', `${distance % 4}px`);
+        if (distance >= nextPuff) {
+          leavePuff(x, y, drawnScale, bounds, spriteWidth);
+          nextPuff = distance + Math.max(11, 22 * drawnScale);
+        }
+        lastX = x;
+        lastY = y;
+      } else if (progress === 1) {
+        car.classList.remove('is-rolling');
+      }
+
       if (elapsed >= duration + 85) {
         driveFrame = undefined;
         openProject(link, true);
@@ -143,6 +241,20 @@ window.mountGarage = function mountGarage(main) {
   }, { signal });
 
   back.addEventListener('click', () => dialog.close(), { signal });
+  document.addEventListener('pointermove', event => {
+    if (event.pointerType === 'touch') return;
+    pointer = { x: event.clientX, y: event.clientY };
+    queueGaze();
+  }, { passive: true, signal });
+  document.documentElement.addEventListener('pointerleave', () => {
+    pointer = undefined;
+    resetGaze();
+  }, { signal });
+  dialog.addEventListener('scroll', queueGaze, { passive: true, signal });
+  reducedMotion.addEventListener('change', () => {
+    if (reducedMotion.matches) resetGaze();
+    else queueGaze();
+  }, { signal });
   dialog.addEventListener('keydown', event => {
     if (event.key === 'Escape') {
       event.preventDefault();
@@ -152,6 +264,7 @@ window.mountGarage = function mountGarage(main) {
   dialog.addEventListener('close', () => {
     const returnTo = selected;
     clearRoute();
+    resetGaze();
     selected = undefined;
     detail.replaceChildren();
     returnTo?.scrollIntoView({ block: 'nearest', behavior: 'instant' });
@@ -200,7 +313,8 @@ window.mountGarage = function mountGarage(main) {
 
   return () => {
     events.abort();
-    cancelAnimationFrame(driveFrame);
+    clearRoute();
+    resetGaze();
     if (dialog.open) dialog.close();
   };
 };
