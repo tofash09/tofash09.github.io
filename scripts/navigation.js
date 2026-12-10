@@ -102,9 +102,12 @@
         await Promise.all([...page.stylesheets].map(warmStyle));
 
         // Decode the next page's images before exposing it to the viewer.
-        const images = [...page.main.querySelectorAll('img[src]')].map(asset => {
+        const localImages = [...page.main.querySelectorAll('img[src]')]
+          .map(asset => new URL(asset.getAttribute('src'), base))
+          .filter(url => url.origin === base.origin && url.protocol === base.protocol);
+        const images = localImages.map(url => {
           const image = new Image();
-          image.src = new URL(asset.getAttribute('src'), base).href;
+          image.src = url.href;
           return image.decode();
         });
         await Promise.allSettled(images);
@@ -118,6 +121,7 @@
 
   function configurePill(initialSection) {
     const nav = document.querySelector('.site-nav');
+    const header = nav.closest('.site-header');
     const links = [...nav.querySelectorAll('a')];
     let source;
 
@@ -155,7 +159,16 @@
 
     nav.classList.add('has-indicator');
     movePill(initialSection);
-    const resize = new ResizeObserver(measurePill);
+    function measureHeader() {
+      root.style.setProperty('--site-header-height', `${header.offsetHeight}px`);
+    }
+
+    measureHeader();
+    const resize = new ResizeObserver(() => {
+      measurePill();
+      measureHeader();
+    });
+    resize.observe(header);
     resize.observe(nav);
     for (const link of links) resize.observe(link);
   }
@@ -215,7 +228,10 @@
       const main = document.importNode(page.main, true);
       document.querySelector('main#main').replaceWith(main);
       const needsAnchor = url.hash && (!restore || !scrollPositions.has(url.href));
-      if (needsAnchor) scrollToPage(url, main, restore);
+      // Home Lab positions its finish on a painted track, not at its HTML layout offset.
+      const usesFinish = needsAnchor && url.hash === main.querySelector('[data-skip-drive]')?.hash &&
+        typeof window.mountHomeLab === 'function' && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (needsAnchor && !usesFinish) scrollToPage(url, main, restore);
       mountPage(main);
       if (!needsAnchor) scrollToPage(url, main, restore);
       if (!restore && !url.hash) {
@@ -286,7 +302,11 @@
       ++pending;
       scrollPositions.set(activeUrl, window.scrollY);
       activeUrl = url.href;
-      scrollToPage(url, document.querySelector('main'), true);
+      const main = document.querySelector('main');
+      if (url.hash !== main.querySelector('[data-skip-drive]')?.hash ||
+          matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        scrollToPage(url, main, true);
+      }
     }
   });
 

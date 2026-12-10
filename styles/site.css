@@ -17,11 +17,14 @@
   --nav-active: #1b1012;
   --line: #ff8d783b;
   --radius: 1.55rem;
+  --site-header-height: 5.25rem;
   --display: 'Barlow Condensed', Impact, 'Arial Narrow', sans-serif;
   --body: 'Manrope', 'Segoe UI', sans-serif;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-padding-block-start: calc(var(--site-header-height) + 0.75rem); }
 
 body {
   margin: 0;
@@ -41,7 +44,7 @@ img { display: block; max-width: 100%; }
 
 .skip-link {
   position: fixed;
-  z-index: 2;
+  z-index: 11;
   inset: 0.5rem auto auto 0.5rem;
   transform: translateY(-200%);
   padding: 0.6rem 1rem;
@@ -51,7 +54,13 @@ img { display: block; max-width: 100%; }
 
 .skip-link:focus { transform: none; }
 
-.site-header { border-bottom: 1px solid var(--line); }
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 1px solid var(--line);
+  background: #211217;
+}
 
 .site-header__inner {
   display: grid;
@@ -419,6 +428,8 @@ img { display: block; max-width: 100%; }
 }
 
 @media (max-width: 66rem) {
+  :root { --site-header-height: 7.6rem; }
+
   .site-header__inner {
     grid-template-columns: minmax(0, 1fr) auto;
     row-gap: 0.65rem;
@@ -447,6 +458,8 @@ img { display: block; max-width: 100%; }
 }
 
 @media (max-width: 36rem) {
+  :root { --site-header-height: 10.45rem; }
+
   .site-nav {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));

@@ -10,6 +10,7 @@ window.mountHomeLab = function mountHomeLab(main) {
   const roadSurfaces = route.querySelectorAll('[data-road-surface]');
   const drivePath = route.querySelector('[data-drive-path]');
   const car = route.querySelector('.lab__car');
+  const effects = window.createLabEffects?.(route, car);
   const stations = [...route.querySelectorAll('[data-station]')];
   const reward = route.querySelector('#server-pit-stop');
   const marks = [...route.querySelectorAll('[data-start], [data-waypoint], [data-road-end], [data-finish]')];
@@ -27,6 +28,7 @@ window.mountHomeLab = function mountHomeLab(main) {
   let directionAnchor;
   let heading;
   let lastDriveTime;
+  let finishTarget;
 
   function curve(from, to) {
     const middle = (from.y + to.y) / 2;
@@ -65,6 +67,9 @@ window.mountHomeLab = function mountHomeLab(main) {
   }
 
   function buildCourse() {
+    // Font or viewport changes can shorten the runway after a direct jump to its end.
+    const keepFinish = finishTarget !== undefined && Math.abs(window.scrollY - finishTarget) < 1.5;
+    effects?.reset();
     const bounds = route.getBoundingClientRect();
     const points = marks.map((mark) => {
       const rect = mark.getBoundingClientRect();
@@ -110,11 +115,18 @@ window.mountHomeLab = function mountHomeLab(main) {
       maximumCamera: Math.max(0, bounds.height - viewport.clientHeight),
     };
     directionAnchor = undefined;
-    scheduleDrive();
+    if (keepFinish) seek(length);
+    else {
+      finishTarget = undefined;
+      scheduleDrive();
+    }
   }
 
   function runwayStart() {
-    return runway.getBoundingClientRect().top + window.scrollY - geometry.stickyTop;
+    // Layout offsets do not include the entrance animation on <main>.
+    let top = 0;
+    for (let node = runway; node; node = node.offsetParent) top += node.offsetTop;
+    return top - geometry.stickyTop;
   }
 
   function updateDirection(distance) {
@@ -154,6 +166,8 @@ window.mountHomeLab = function mountHomeLab(main) {
   function drive(now) {
     frame = undefined;
     if (!geometry || reducedMotion.matches) return;
+    // Older browsers without overflow: clip can scroll this stage to a focused fragment.
+    if (viewport.scrollTop) viewport.scrollTop = 0;
 
     // Limit the first animation step after idle time or a restored tab.
     const elapsed = Math.min(24, now - (lastDriveTime ?? now));
@@ -166,6 +180,7 @@ window.mountHomeLab = function mountHomeLab(main) {
 
     route.style.transform = `translateY(${-camera}px)`;
     const turning = updateSprite(distance, point, elapsed);
+    effects?.update(point);
     for (const [index, station] of stations.entries()) {
       if (distance + 1 >= geometry.checkpoints[index]) station.classList.add('has-arrived');
     }
@@ -178,8 +193,10 @@ window.mountHomeLab = function mountHomeLab(main) {
   }
 
   function seek(distance) {
-    const top = runwayStart() + geometry.travel * distance / geometry.length;
-    window.scrollTo({ top: Math.ceil(top), behavior: 'instant' });
+    effects?.reset();
+    const top = Math.ceil(runwayStart() + geometry.travel * distance / geometry.length);
+    finishTarget = distance === geometry.length ? top : undefined;
+    window.scrollTo({ top, behavior: 'instant' });
     scheduleDrive();
   }
 
@@ -224,10 +241,12 @@ window.mountHomeLab = function mountHomeLab(main) {
   function syncMotion() {
     lab.classList.toggle('is-driving', !reducedMotion.matches);
     if (reducedMotion.matches) {
+      effects?.reset();
       resize.disconnect();
       if (frame !== undefined) cancelAnimationFrame(frame);
       frame = undefined;
       geometry = undefined;
+      finishTarget = undefined;
       direction = 1;
       heading = undefined;
       lastDriveTime = undefined;
@@ -242,6 +261,7 @@ window.mountHomeLab = function mountHomeLab(main) {
   }
 
   window.addEventListener('scroll', scheduleDrive, { passive: true, signal });
+  viewport.addEventListener('scroll', scheduleDrive, { passive: true, signal });
   window.addEventListener('resize', scheduleDrive, { signal });
   window.addEventListener('pageshow', restoreDrive, { signal });
   window.addEventListener('hashchange', followPitStopLink, { signal });
@@ -253,5 +273,6 @@ window.mountHomeLab = function mountHomeLab(main) {
     listeners.abort();
     resize.disconnect();
     if (frame !== undefined) cancelAnimationFrame(frame);
+    effects?.dispose();
   };
 };
