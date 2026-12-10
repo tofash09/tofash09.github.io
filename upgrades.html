@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Tofig Mammadov’s plans for a home server, a media server, and learning Python and networking.">
+  <meta name="description" content="Tofig Mammadov’s plans for an Ubuntu home server, a Python film library, a watch-together website, and cybersecurity.">
   <title>Upgrades — Tofig Mammadov</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles/site.css">
@@ -37,32 +37,42 @@
   <main id="main" class="wrap inner-page">
     <header class="page-intro upgrades-intro">
       <h1><span>Upgrades</span></h1>
-      <p>What I want to build next, and what I need to learn to get there.</p>
-      <div class="upgrade-wrench" aria-hidden="true">
-        <div class="upgrade-wrench__icon"></div>
+      <p>My next build starts with an old laptop. I want to turn it into an Ubuntu server, then build the film catalog and shared viewing site that will run on it.</p>
+      <div class="upgrade-tools" aria-hidden="true">
+        <img src="assets/upgrade-tools.png" width="170" height="145" alt="">
       </div>
     </header>
 
     <div class="about-grid">
       <section class="info-card">
-        <h2>Home server</h2>
-        <p>My first build would turn an old laptop into a server for files at home. I’d start with one shared folder and make sure I can access it from another device and restore a file from a backup.</p>
-        <a class="text-link" href="about.html#server-pit-stop">See where the idea started</a>
+        <h2>Ubuntu home server</h2>
+        <p>I want to install Ubuntu Linux on an old laptop and run it without relying on the desktop interface. The first milestone is a shared folder I can reach from another device on my home network. Then I want to test a backup by restoring a file, not just checking that the backup exists.</p>
+        <a class="text-link" href="about.html#server-pit-stop">See the home server idea in Driver Profile</a>
       </section>
 
       <section class="info-card">
         <h2>Private media server</h2>
-        <p>Once file storage works, I’d like to try hosting my own media library. The idea is to watch movies with friends in a private space rather than make the server open to everyone.</p>
+        <p>Once the storage works, I want to serve media from the laptop and test playback on more than one device. I’d like to see which formats work directly in a browser and which need converting before I try adding shared viewing.</p>
       </section>
 
       <section class="info-card">
-        <h2>Deeper Python knowledge</h2>
-        <p>After CS50P, I want to practice writing small tools for everyday tasks. A script that sorts files into folders would give me a reason to work on handling errors and testing what happens to unexpected files.</p>
+        <h2>Film library in Python</h2>
+        <p>I want to write a program that scans a film folder and builds a catalog I can search by title or filter by genre and watched status. I’d start with a small command-line version, then learn SQLite to save the catalog and handle cases like a film being renamed or moved.</p>
       </section>
 
       <section class="info-card">
-        <h2>Infrastructure and networking basics</h2>
-        <p>I want to understand how devices find a server, what IP addresses and ports do, and how to troubleshoot a connection on my own network. The home server can give me a practical reason to learn those concepts.</p>
+        <h2>Watch-together website</h2>
+        <p>I want to build the front end in HTML, CSS, and JavaScript: a browsable film library, a viewing room, and playback controls. My first version can be local. Once the interface works, I want to learn how a backend can share the room’s playback position and play or pause state across devices.</p>
+      </section>
+
+      <section class="info-card">
+        <h2>Networking and infrastructure</h2>
+        <p>The server gives me a reason to learn how devices find one another, what ports are used for, and how to tell whether a connection problem is in the browser, the network, or the service itself.</p>
+      </section>
+
+      <section class="info-card">
+        <h2>Cybersecurity</h2>
+        <p>In the future, I want to specialize in cybersecurity. I’d use my own Ubuntu setup to practice the defensive basics: keeping services updated, limiting access, and reading logs to understand what changed when something stops working.</p>
       </section>
     </div>
   </main>

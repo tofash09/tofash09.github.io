@@ -18,8 +18,8 @@
 
 .sat-breakdown > div {
   display: flex;
-  justify-content: space-between;
-  gap: 0.5rem;
+  align-items: baseline;
+  gap: 0.4rem;
   white-space: nowrap;
 }
 
@@ -38,7 +38,7 @@
 .upgrades-intro h1 { grid-area: title; }
 .upgrades-intro > p { grid-area: intro; }
 
-.upgrade-wrench {
+.upgrade-tools {
   position: relative;
   display: grid;
   grid-area: tool;
@@ -46,7 +46,7 @@
   align-self: center;
   justify-self: end;
   width: min(100%, 21rem);
-  aspect-ratio: 1.55;
+  aspect-ratio: 1.42;
   isolation: isolate;
   overflow: hidden;
   border: 1px solid var(--line);
@@ -55,7 +55,7 @@
   box-shadow: inset 0 -0.4rem #24141a;
 }
 
-.upgrade-wrench::before {
+.upgrade-tools::before {
   position: absolute;
   inset: 0;
   z-index: -1;
@@ -64,55 +64,17 @@
   content: '';
 }
 
-.upgrade-wrench__icon {
-  position: relative;
-  width: 56%;
-  aspect-ratio: 1;
+.upgrade-tools img {
+  width: 84%;
+  height: 86%;
+  object-fit: contain;
+  image-rendering: pixelated;
   filter: drop-shadow(0.18rem 0.27rem #160f15);
-}
-
-.upgrade-wrench__icon::before,
-.upgrade-wrench__icon::after {
-  position: absolute;
-  inset: 0;
-  content: '';
-}
-
-.upgrade-wrench__icon::before {
-  background: #e2a44e;
-  clip-path: polygon(
-    /* Open jaw. */
-    43.75% 21.875%, 53.125% 21.875%, 53.125% 12.5%, 62.5% 12.5%, 62.5% 6.25%,
-    84.375% 6.25%, 84.375% 12.5%, 71.875% 12.5%, 71.875% 18.75%, 65.625% 18.75%,
-    65.625% 28.125%, 75% 28.125%, 75% 34.375%, 84.375% 34.375%, 84.375% 25%,
-    90.625% 25%, 90.625% 18.75%, 96.875% 18.75%, 96.875% 31.25%, 90.625% 31.25%,
-    90.625% 40.625%, 81.25% 40.625%, 81.25% 46.875%, 68.75% 46.875%, 68.75% 43.75%,
-    /* Stepped handle. */
-    62.5% 43.75%, 62.5% 50%, 56.25% 50%, 56.25% 56.25%, 50% 56.25%, 50% 62.5%,
-    43.75% 62.5%, 43.75% 68.75%, 37.5% 68.75%, 37.5% 75%, 31.25% 75%, 31.25% 81.25%,
-    25% 81.25%, 25% 87.5%, 12.5% 87.5%, 12.5% 81.25%, 6.25% 81.25%, 6.25% 68.75%,
-    12.5% 68.75%, 12.5% 62.5%, 18.75% 62.5%, 18.75% 56.25%, 25% 56.25%, 25% 50%,
-    31.25% 50%, 31.25% 43.75%, 37.5% 43.75%, 37.5% 37.5%, 43.75% 37.5%
-  );
-}
-
-.upgrade-wrench__icon::after {
-  background: #ffe5a1;
-  clip-path: polygon(
-    68.75% 9.375%, 77.5% 9.375%, 77.5% 12.5%, 71.875% 12.5%, 71.875% 15.625%,
-    62.5% 15.625%, 62.5% 21.875%, 56.25% 21.875%, 56.25% 31.25%, 50% 31.25%,
-    50% 46.875%, 43.75% 46.875%, 43.75% 53.125%, 37.5% 53.125%, 37.5% 59.375%,
-    31.25% 59.375%, 31.25% 65.625%, 25% 65.625%, 25% 71.875%, 18.75% 71.875%,
-    18.75% 78.125%, 12.5% 78.125%, 12.5% 71.875%, 18.75% 71.875%, 18.75% 65.625%,
-    25% 65.625%, 25% 59.375%, 31.25% 59.375%, 31.25% 53.125%, 37.5% 53.125%,
-    37.5% 46.875%, 43.75% 46.875%, 43.75% 40.625%, 46.875% 40.625%, 46.875% 25%,
-    53.125% 25%, 53.125% 18.75%, 59.375% 18.75%, 59.375% 12.5%, 68.75% 12.5%
-  );
 }
 
 @media (max-width: 43rem) {
   .upgrades-intro {
-    grid-template-columns: minmax(0, 1fr) minmax(5.25rem, 0.46fr);
+    grid-template-columns: minmax(0, 1fr) minmax(6.2rem, 0.52fr);
   }
 
   .upgrades-intro h1 { font-size: clamp(2.35rem, 9vw, 3.75rem); }
@@ -130,5 +92,5 @@
 
 @media (forced-colors: active) {
   .upgrades-intro { display: block; }
-  .upgrade-wrench { display: none; }
+  .upgrade-tools { display: none; }
 }

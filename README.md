@@ -27,3 +27,5 @@ On the About page, scrolling drives Lightning McQueen down the left side while t
 The Lightning McQueen pixel sprite is by **BRANDO_247**, credited on the supplied sprite sheet. The site uses cropped directional frames from that sheet.
 
 The supplied Scorpion pixel sprite is by **@HANPNGUYEN13**.
+
+The hammer and screwdriver in Upgrades are cropped from the supplied mechanical-tools pixel-art sheet.
