@@ -86,123 +86,123 @@
 }
 
 .pixel-scene__car {
-  --scene-pose: 6;
   position: absolute;
   z-index: 1;
-  left: 16%;
-  bottom: 19%;
+  left: 15.5%;
+  bottom: 25%;
   width: 35%;
   aspect-ratio: 4 / 3;
+  transform: scale(0.9);
 }
 
 .pixel-scene__car::before {
   position: absolute;
   inset: 0;
-  background: url("../assets/lab/mcqueen-directions.png") no-repeat calc(var(--scene-pose) * 100% / 11) 0 / 1200% 100%;
+  background: url("../assets/lab/mcqueen-directions.png") no-repeat 0 0 / 1200% 100%;
   filter: drop-shadow(0 3px #170f19a6);
   image-rendering: pixelated;
   transform: scaleX(-1);
   content: '';
 }
 
-.pixel-scene--service .pixel-bay {
-  inset-inline-start: 15%;
-  width: 69%;
-  background: #8d5360;
-  box-shadow: inset 0 3px #c6807d, inset -5px 0 #683c48;
+.pit-box {
+  border-color: #546265;
+  background: #182528;
 }
 
-.pixel-scene--service .pixel-bay__opening { background: #332537; }
-.pixel-scene--service .pixel-scene__car {
-  --scene-pose: 9;
-  left: 32%;
-  bottom: 17%;
-  width: 36%;
-}
-
-.pixel-scene--service .pixel-scene__car::before {
-  transform: none;
-}
-
-.pixel-service__jack {
+.pit-box__wall {
   position: absolute;
-  inset: auto auto 20% 41%;
-  width: 22%;
-  height: 13%;
-  background: #db9b58;
-  clip-path: polygon(14% 0, 86% 0, 86% 22%, 61% 22%, 56% 78%, 100% 78%, 100% 100%, 0 100%, 0 78%, 43% 78%, 48% 22%, 14% 22%);
+  inset: 10% 8% 25%;
+  border: 4px solid #101b21;
+  border-bottom: 0;
+  background:
+    repeating-linear-gradient(0deg, #365455 0 2px, #456665 2px 9px);
+  box-shadow: inset 7px 0 #22363a, inset -7px 0 #22363a;
 }
 
-.pixel-service__toolbox {
+.pit-box__light {
   position: absolute;
-  inset: auto auto 14% 23%;
-  width: 11%;
-  height: 11%;
-  border: 2px solid #4c2b34;
-  border-top: 3px solid #f78b5d;
-  background: #a94a46;
-  box-shadow: inset 0 -3px #813641;
+  inset: 16% 20% auto 20%;
+  height: 5px;
+  background: #e6edc6;
+  box-shadow: 0 -3px #283f41, 0 3px #779180, 0 5px 12px #e0e7a966;
 }
 
-.pixel-service__mechanic {
+.pit-box__floor {
   position: absolute;
-  z-index: 2;
-  inset: auto auto 16% 66%;
-  width: 9%;
-  height: 35%;
-  background: linear-gradient(to bottom, #ca7264 0 18%, #edb88a 18% 39%, #687d93 39% 73%, #34344c 73%);
-  clip-path: polygon(20% 0, 83% 0, 83% 30%, 100% 30%, 100% 100%, 20% 100%, 20% 75%, 0 75%, 0 46%, 20% 46%, 20% 34%, 0 34%, 0 15%, 20% 15%);
+  inset: 73% 0 0;
+  border-top: 4px solid #203033;
+  background: #506065;
 }
 
-.pixel-service__mechanic::after {
+.pit-box__floor::after {
   position: absolute;
-  inset: 46% 10% auto 0;
-  height: 24%;
-  background: #f0b78b;
-  clip-path: polygon(0 43%, 53% 43%, 53% 0, 100% 0, 100% 54%, 63% 54%, 63% 100%, 0 100%);
+  inset: 69% 0 auto;
+  height: 4px;
+  background: repeating-linear-gradient(90deg, #d9ad61 0 8%, #303d42 8% 13%);
   content: '';
 }
 
-.pixel-service__wrench {
+.pit-box__lift {
   position: absolute;
-  z-index: 3;
-  inset: auto auto 29% 61%;
-  width: 9%;
-  aspect-ratio: 2 / 1;
-  background: #dccbad;
-  clip-path: polygon(0 20%, 24% 20%, 24% 34%, 64% 34%, 64% 8%, 85% 8%, 85% 28%, 100% 28%, 100% 68%, 85% 68%, 85% 88%, 64% 88%, 64% 60%, 24% 60%, 24% 78%, 0 78%, 0 57%, 12% 57%, 12% 40%, 0 40%);
-  transform: rotate(-18deg);
-  transform-origin: 85% 50%;
+  inset: auto auto 17% 27%;
+  width: 20%;
+  height: 17%;
+  background: #ca884b;
+  clip-path: polygon(15% 0, 85% 0, 85% 17%, 62% 17%, 62% 38%, 55% 38%, 55% 67%, 69% 67%, 69% 81%, 100% 81%, 100% 100%, 0 100%, 0 81%, 31% 81%, 31% 67%, 42% 67%, 42% 38%, 36% 38%, 36% 17%, 15% 17%);
+}
+
+.pit-box__body, .pit-box__wheel {
+  position: absolute;
+  height: auto;
+  image-rendering: pixelated;
+}
+
+.pit-box__body {
+  inset: auto auto 25% 11%;
+  width: 56%;
+}
+
+.pit-box__wheel {
+  bottom: 14%;
+  filter: drop-shadow(0 3px #253137);
+}
+
+.pit-box__wheel--rear {
+  left: 68%;
+  width: 10.5%;
+}
+
+.pit-box__wheel--front {
+  left: 81%;
+  width: 9.6%;
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .pixel-scene--garage .pixel-scene__car {
-    animation: pull-into-pixel-garage 1.65s cubic-bezier(0.24, 0.75, 0.27, 1) 120ms both;
+    animation: pull-into-pixel-garage 1.85s ease-out 120ms both;
   }
 
-  .pixel-service__mechanic::after {
-    animation: move-mechanic-arm 850ms steps(2, end) 4 alternate both;
-  }
-
-  .pixel-service__wrench {
-    animation: turn-pixel-wrench 850ms steps(3, end) 4 alternate both;
+  .pixel-scene--garage .pixel-scene__car::before {
+    animation: turn-into-pixel-garage 1.85s steps(1, end) 120ms both;
   }
 }
 
 @keyframes pull-into-pixel-garage {
-  from { transform: translate(250%, 14%); }
-  64% { transform: translate(20%, 7%); }
-  to { transform: translate(0, 0); }
+  from { transform: translate(250%, 38%); }
+  54% { transform: translate(20%, 32%); }
+  72% { transform: translate(4%, 21%) scale(0.97); }
+  to { transform: scale(0.9); }
 }
 
-@keyframes move-mechanic-arm {
-  from { transform: translateY(-8%); }
-  to { transform: translateY(48%); }
-}
-
-@keyframes turn-pixel-wrench {
-  from { transform: rotate(-24deg); }
-  to { transform: rotate(12deg); }
+@keyframes turn-into-pixel-garage {
+  0% { background-position-x: calc(6 * 100% / 11); }
+  57% { background-position-x: calc(5 * 100% / 11); }
+  62% { background-position-x: calc(4 * 100% / 11); }
+  67% { background-position-x: calc(3 * 100% / 11); }
+  72% { background-position-x: calc(2 * 100% / 11); }
+  77% { background-position-x: calc(100% / 11); }
+  83%, 100% { background-position-x: 0; }
 }
 
 @media (max-width: 43rem) {

@@ -24,7 +24,7 @@ The three project images are AI-generated illustrations, not photographs of Team
 
 On the About page, scrolling drives Lightning McQueen down the left side while the six Driver Profile panels open on the right. The road finishes at the home-server plan. With reduced motion or JavaScript disabled, the profile and the plan are readable in order without the animated drive.
 
-The Lightning McQueen pixel sprite is by **BRANDO_247**, credited on the supplied sprite sheet. The site uses cropped directional frames from that sheet.
+The driving scenes use cropped Lightning McQueen frames from the sprite sheet credited to **BRANDO_247**. The Pit Stop side view comes from the supplied *Cars* Game Boy Advance sheet credited to **Mr. C**.
 
 The supplied Scorpion pixel sprite is by **@HANPNGUYEN13**.
 
