@@ -27,6 +27,95 @@
 .sat-breakdown dt { font-weight: 500; }
 .sat-breakdown dd { color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; }
 
+.dashboard-card {
+  --badge-bg: #21151e;
+  --badge-light: #ffe8bd;
+}
+
+.dashboard-card--scores { --badge-color: #e8b866; }
+.dashboard-card--team { --badge-color: #ed8d81; }
+.dashboard-card--learning { --badge-color: #a8cbb1; }
+.dashboard-card--git { --badge-color: #d89dc3; }
+
+.dashboard-card__heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.dashboard-card__art {
+  display: grid;
+  width: clamp(2.75rem, 6vw, 4rem);
+  aspect-ratio: 1.24;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--badge-color) 30%, var(--badge-bg));
+  border-radius: 0.55rem;
+  background:
+    radial-gradient(circle, #ffffff20 1px, transparent 1px) center / 0.45rem 0.45rem,
+    var(--badge-bg);
+  box-shadow: inset 0 -0.15rem #140e14;
+}
+
+.dashboard-card__glyph {
+  position: relative;
+  width: 61%;
+  height: 60%;
+  filter: drop-shadow(2px 2px #100b11);
+}
+
+.dashboard-card__glyph::before {
+  position: absolute;
+  content: '';
+}
+
+/* A marked score sheet. */
+.dashboard-card--scores .dashboard-card__glyph {
+  width: 47%;
+  background: var(--badge-color);
+  clip-path: polygon(0 0, 66% 0, 66% 12%, 82% 12%, 82% 24%, 100% 24%, 100% 100%, 0 100%);
+}
+
+.dashboard-card--scores .dashboard-card__glyph::before {
+  inset: 39% 16% 18%;
+  background: repeating-linear-gradient(var(--badge-bg) 0 16%, transparent 16% 40%);
+}
+
+/* Three team members, with the lead in the center. */
+.dashboard-card--team .dashboard-card__glyph {
+  background:
+    linear-gradient(var(--badge-light) 0 0) center top / 20% 27%,
+    linear-gradient(var(--badge-color) 0 0) 8% 22% / 17% 24%,
+    linear-gradient(var(--badge-color) 0 0) 92% 22% / 17% 24%,
+    linear-gradient(var(--badge-color) 0 0) center bottom / 35% 60%,
+    linear-gradient(var(--badge-color) 0 0) left bottom / 27% 42%,
+    linear-gradient(var(--badge-color) 0 0) right bottom / 27% 42%;
+  background-repeat: no-repeat;
+}
+
+/* Open course notes. */
+.dashboard-card--learning .dashboard-card__glyph {
+  background: linear-gradient(90deg, var(--badge-color) 0 46%, #657f71 46% 54%, var(--badge-light) 54%);
+  clip-path: polygon(0 0, 32% 0, 32% 8%, 50% 8%, 50% 15%, 68% 15%, 68% 8%, 100% 8%, 100% 90%, 68% 90%, 68% 100%, 36% 100%, 36% 90%, 0 90%);
+}
+
+.dashboard-card--learning .dashboard-card__glyph::before {
+  inset: 35% 11% 28%;
+  border-block: 2px solid #657f71;
+}
+
+/* A commit graph with two branches. */
+.dashboard-card--git .dashboard-card__glyph {
+  background:
+    linear-gradient(var(--badge-light) 0 0) left top / 22% 27%,
+    linear-gradient(var(--badge-color) 0 0) left bottom / 22% 27%,
+    linear-gradient(var(--badge-color) 0 0) right top / 22% 27%,
+    linear-gradient(var(--badge-color) 0 0) 7% center / 8% 78%,
+    linear-gradient(var(--badge-color) 0 0) center 54% / 80% 10%,
+    linear-gradient(var(--badge-color) 0 0) 93% 30% / 8% 54%;
+  background-repeat: no-repeat;
+}
+
 .upgrades-intro {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(6rem, 0.62fr);
@@ -235,4 +324,6 @@
 @media (forced-colors: active) {
   .upgrades-intro { display: block; }
   .upgrade-tools, .upgrade-card__art { display: none; }
+  .dashboard-card__heading { display: block; }
+  .dashboard-card__art { display: none; }
 }
