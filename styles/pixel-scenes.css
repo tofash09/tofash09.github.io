@@ -150,31 +150,13 @@
 .pixel-scene__cheer {
   position: absolute;
   z-index: 2;
-  inset: 20% 7% auto auto;
-  padding: 0.22rem 0.55rem;
-  transform-origin: 35% 100%;
-  border: 2px solid #562d37;
-  border-radius: 0.15rem;
-  background: #ffe6a5;
-  box-shadow: -3px 3px #392431;
-  color: #392431;
-  font-size: clamp(0.7rem, 2vw, 1rem);
-  font-weight: 800;
-  line-height: 1.2;
-  white-space: nowrap;
+  inset: 6% 5% auto auto;
+  width: min(34%, 16rem);
+  height: clamp(1.05rem, 13.2%, 3rem);
+  filter: drop-shadow(0.12rem 0.18rem #211623);
+  shape-rendering: crispEdges;
+  transform-origin: 65% 100%;
   pointer-events: none;
-}
-
-.pixel-scene__cheer::after {
-  position: absolute;
-  inset: auto auto -0.36rem 17%;
-  width: 0.38rem;
-  height: 0.38rem;
-  transform: skewY(35deg);
-  border: solid #562d37;
-  border-width: 0 0 2px 2px;
-  background: #ffe6a5;
-  content: '';
 }
 
 .pit-box {
@@ -432,8 +414,9 @@
 }
 
 @keyframes garage-kchau {
-  0%, 25%, 51%, 100% { opacity: 0; transform: translateY(0.25rem) scale(0.9); }
-  29%, 46% { opacity: 1; transform: translateY(0) scale(1); }
+  0%, 4% { opacity: 0; transform: translateY(0.45rem) scale(0.88); }
+  13%, 82% { opacity: 1; transform: translateY(0) scale(1); }
+  98%, 100% { opacity: 0; transform: translateY(-0.25rem) scale(1); }
 }
 
 @keyframes pit-box-blink {

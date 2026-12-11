@@ -12,7 +12,7 @@ window.mountGarage = function mountGarage(main) {
   const fallback = main.querySelector('[data-garage-fallback]');
   const detail = dialog.querySelector('[data-garage-detail]');
   const detailCar = dialog.querySelector('.garage-detail__car');
-  const eye = detailCar.querySelector('.garage-detail__eye--near');
+  const eyes = [...detailCar.querySelectorAll('.garage-detail__eye')];
   const back = dialog.querySelector('[data-garage-back]');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const garagePath = location.pathname;
@@ -51,9 +51,9 @@ window.mountGarage = function mountGarage(main) {
       gazeFrame = undefined;
       if (!pointer || !dialog.open || reducedMotion.matches) return;
 
-      const target = eye.getBoundingClientRect();
-      const dx = pointer.x - target.left - target.width / 2;
-      const dy = pointer.y - target.top - target.height / 2;
+      const [near, far] = eyes.map(eye => eye.getBoundingClientRect());
+      const dx = pointer.x - (near.left + near.width / 2 + far.left + far.width / 2) / 2;
+      const dy = pointer.y - (near.top + near.height / 2 + far.top + far.height / 2) / 2;
       const reach = Math.max(38, detailCar.clientWidth * 0.32, Math.hypot(dx, dy));
       detailCar.style.setProperty('--garage-gaze-x', dx / reach);
       detailCar.style.setProperty('--garage-gaze-y', dy / reach);
