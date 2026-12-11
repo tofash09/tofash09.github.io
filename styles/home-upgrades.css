@@ -5,14 +5,18 @@
   gap: clamp(0.9rem, 2vw, 1.75rem);
 }
 
+.home .bento-card--lab .bento-card__content > p:not(.eyebrow) {
+  max-width: none;
+}
+
 .home-laptop {
-  width: min(100%, 24rem);
+  width: 100%;
 }
 
 .home-laptop__photo {
   position: relative;
   overflow: hidden;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 16 / 9;
   border: 1px solid #5c342d4d;
   border-radius: 0.95rem;
   background: #301a23;
@@ -30,8 +34,11 @@
 }
 
 .home-laptop figcaption {
-  display: grid;
-  gap: 0.1rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.15rem 0.75rem;
   margin-top: 0.55rem;
   color: var(--muted);
   font-size: 0.8rem;
@@ -42,6 +49,10 @@
   color: var(--ink);
   font-weight: 800;
   text-underline-offset: 0.18em;
+}
+
+@media (max-width: 36rem) {
+  .home-laptop__photo { aspect-ratio: 4 / 3; }
 }
 
 .course-progress {
