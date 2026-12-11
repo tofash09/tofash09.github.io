@@ -54,6 +54,13 @@
       </div>
 
       <div class="portrait">
+        <svg class="portrait__filter" width="0" height="0" aria-hidden="true" focusable="false">
+          <filter id="portrait-edge" primitiveUnits="objectBoundingBox">
+            <feMorphology in="SourceAlpha" operator="erode" radius="0.008" result="innerAlpha"/>
+            <feGaussianBlur in="innerAlpha" stdDeviation="0.0012" result="softAlpha"/>
+            <feComposite in="SourceGraphic" in2="softAlpha" operator="in"/>
+          </filter>
+        </svg>
         <img src="assets/tofig-portrait-cutout.png" width="760" height="770" alt="Tofig Mammadov" fetchpriority="high">
       </div>
     </section>

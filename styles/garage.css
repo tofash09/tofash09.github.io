@@ -1,5 +1,6 @@
 .projects-layout {
   padding-top: clamp(1.6rem, 4vh, 2.8rem);
+  min-height: calc(100svh - var(--site-header-height));
 }
 
 .garage-intro {
@@ -115,9 +116,9 @@
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 1.6;
+  aspect-ratio: 3 / 2;
   border-radius: clamp(0.16rem, 0.6vw, 0.42rem);
-  object-fit: cover;
+  object-fit: contain;
 }
 
 .garage-project__label {
@@ -246,12 +247,31 @@
   width: min(100%, 50rem, 183cqh);
 }
 
+.is-garage-waiting .garage-stage__arrival,
 .is-garage-arriving .garage-stage__arrival {
   visibility: visible;
   opacity: 1;
   pointer-events: auto;
   transition: none;
 }
+
+.is-garage-waiting :is(.pixel-scene__car, .pixel-scene__cheer, .pixel-scene__tire),
+.is-garage-waiting :is(.pixel-scene__car, .pixel-scene__tire)::before {
+  animation-play-state: paused;
+}
+
+.garage-stage__hint {
+  position: absolute;
+  z-index: 4;
+  inset: auto 0 0.65rem;
+  display: none;
+  color: #f5d9c7;
+  font-size: clamp(0.75rem, 1.6vw, 0.95rem);
+  text-align: center;
+  pointer-events: none;
+}
+
+.is-garage-waiting .garage-stage__hint { display: block; }
 
 .garage-fallback {
   margin-top: clamp(1.8rem, 5vw, 3.4rem);

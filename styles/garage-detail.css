@@ -74,8 +74,10 @@
 }
 
 .garage-detail__content .project__media img {
+  width: auto;
   max-height: clamp(13rem, 36vh, 24rem);
-  object-fit: cover;
+  margin-inline: auto;
+  object-fit: contain;
 }
 
 .garage-detail .garage-detail__content .eyebrow { color: var(--detail-accent); }

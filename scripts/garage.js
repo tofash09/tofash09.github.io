@@ -40,9 +40,30 @@ window.mountGarage = function mountGarage(main) {
 
   function enterWorkshop() {
     if (signal.aborted) return;
-    stage.classList.remove('is-garage-arriving');
+    window.removeEventListener('scroll', startWhenVisible);
+    stage.classList.remove('is-garage-waiting', 'is-garage-arriving');
     stage.classList.add('is-garage-entered');
     workshop.inert = false;
+  }
+
+  let scrollStart = window.scrollY;
+
+  function startWhenVisible() {
+    scrollStart = Math.min(scrollStart, window.scrollY);
+    if (window.scrollY - scrollStart < 12) return;
+
+    const scene = arrival.querySelector('.pixel-scene--garage').getBoundingClientRect();
+    const headerBottom = document.querySelector('.site-header').getBoundingClientRect().bottom;
+    const visible = Math.min(scene.bottom, window.innerHeight) - Math.max(scene.top, headerBottom);
+    if (visible < Math.min(scene.height * 0.7, (window.innerHeight - headerBottom) * 0.7)) return;
+
+    window.removeEventListener('scroll', startWhenVisible);
+    stage.classList.remove('is-garage-waiting');
+    stage.classList.add('is-garage-arriving');
+    const driveIn = arrival.querySelector('.pixel-scene__car').getAnimations()
+      .find(animation => animation.animationName === 'pull-into-pixel-garage');
+    if (driveIn) driveIn.finished.then(enterWorkshop, enterWorkshop);
+    else enterWorkshop();
   }
 
   function queueGaze() {
@@ -249,7 +270,10 @@ window.mountGarage = function mountGarage(main) {
   }, { signal });
   dialog.addEventListener('scroll', queueGaze, { passive: true, signal });
   reducedMotion.addEventListener('change', () => {
-    if (reducedMotion.matches) resetGaze();
+    if (reducedMotion.matches) {
+      resetGaze();
+      if (stage.classList.contains('is-garage-waiting')) enterWorkshop();
+    }
     else queueGaze();
   }, { signal });
   dialog.addEventListener('keydown', event => {
@@ -301,11 +325,8 @@ window.mountGarage = function mountGarage(main) {
     if (direct) openProject(direct);
   } else {
     workshop.inert = true;
-    stage.classList.add('is-garage-arriving');
-    const driveIn = arrival.querySelector('.pixel-scene__car').getAnimations()
-      .find(animation => animation.animationName === 'pull-into-pixel-garage');
-    if (driveIn) driveIn.finished.then(enterWorkshop, enterWorkshop);
-    else enterWorkshop();
+    stage.classList.add('is-garage-waiting');
+    window.addEventListener('scroll', startWhenVisible, { passive: true, signal });
   }
 
   return () => {

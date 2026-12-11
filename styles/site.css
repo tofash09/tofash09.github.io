@@ -270,7 +270,10 @@ img { display: block; max-width: 100%; }
   object-position: center top;
   transform: scale(1.14);
   transform-origin: 88% 6%;
+  filter: url("#portrait-edge");
 }
+
+.portrait__filter { position: absolute; }
 
 .bento {
   display: grid;
