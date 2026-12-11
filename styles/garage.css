@@ -142,7 +142,7 @@
   top: var(--garage-car-y, 80%);
   width: clamp(8rem, 29vw, 17.5rem);
   aspect-ratio: 4 / 3;
-  transform: translate(-50%, -50%);
+  transform: translate(-50%, -50%) scale(var(--garage-car-scale, 1));
   pointer-events: none;
 }
 

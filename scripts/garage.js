@@ -118,7 +118,7 @@ window.mountGarage = function mountGarage(main) {
     car.classList.remove('is-rolling');
     trail.replaceChildren();
     selected?.classList.remove('is-selected');
-    for (const variable of ['--garage-car-x', '--garage-car-y',
+    for (const variable of ['--garage-car-x', '--garage-car-y', '--garage-car-scale',
       '--garage-car-frame', '--garage-car-facing', '--garage-wheel-turn', '--garage-wheel-tread']) {
       car.style.removeProperty(variable);
     }
@@ -177,6 +177,8 @@ window.mountGarage = function mountGarage(main) {
     const target = link.getBoundingClientRect();
     const current = car.getBoundingClientRect();
     const spriteWidth = car.offsetWidth;
+    const startScale = Number(car.style.getPropertyValue('--garage-car-scale')) || 1;
+    const endScale = link.dataset.garageProject === 'hour-of-code' ? 0.92 : 1;
     const startX = current.left + current.width / 2 - bounds.left;
     const startY = current.top + current.height / 2 - bounds.top;
     const endX = target.left + target.width / 2 - bounds.left;
@@ -220,9 +222,12 @@ window.mountGarage = function mountGarage(main) {
       const pose = Math.round(Math.abs(carHeading) * spriteLastFrame / Math.PI);
       const facing = carHeading < 0 && pose > 0 && pose < spriteLastFrame ? -1 : 1;
       const step = Math.hypot(x - lastX, y - lastY);
+      const scale = startScale + (endScale - startScale) * t;
+      const drawnWidth = spriteWidth * scale;
 
       car.style.setProperty('--garage-car-x', `${x / bounds.width * 100}%`);
       car.style.setProperty('--garage-car-y', `${y / bounds.height * 100}%`);
+      car.style.setProperty('--garage-car-scale', scale);
       car.style.setProperty('--garage-car-frame', pose);
       car.style.setProperty('--garage-car-facing', facing);
       if (progress < 1 && step > 0) {
@@ -231,15 +236,15 @@ window.mountGarage = function mountGarage(main) {
         lastFacing = facing;
         car.classList.add('is-rolling');
         distance += step;
-        wheelSpin = (wheelSpin + step / Math.max(3, spriteWidth * 0.064)) % (Math.PI * 2);
+        wheelSpin = (wheelSpin + step / Math.max(3, drawnWidth * 0.064)) % (Math.PI * 2);
         car.style.setProperty('--garage-wheel-turn', `${wheelSpin * facing}rad`);
         car.style.setProperty('--garage-wheel-tread', `${wheelSpin / (Math.PI * 2) * 100}%`);
         if (distance >= nextPuff) {
           if (straight) {
-            leavePuff(x, y, bounds, spriteWidth, -1);
-            leavePuff(x, y, bounds, spriteWidth, 1);
+            leavePuff(x, y, bounds, drawnWidth, -1);
+            leavePuff(x, y, bounds, drawnWidth, 1);
           } else {
-            leavePuff(x, y, bounds, spriteWidth);
+            leavePuff(x, y, bounds, drawnWidth);
           }
           nextPuff = distance + puffSpacing;
         }
