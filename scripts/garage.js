@@ -94,7 +94,7 @@ window.mountGarage = function mountGarage(main) {
     car.classList.remove('is-rolling');
     trail.replaceChildren();
     selected?.classList.remove('is-selected');
-    for (const variable of ['--garage-car-x', '--garage-car-y', '--garage-car-scale',
+    for (const variable of ['--garage-car-x', '--garage-car-y',
       '--garage-car-frame', '--garage-car-facing', '--garage-wheel-turn', '--garage-wheel-tread']) {
       car.style.removeProperty(variable);
     }
@@ -122,14 +122,14 @@ window.mountGarage = function mountGarage(main) {
     }
   }
 
-  function leavePuff(x, y, scale, bounds, spriteWidth) {
+  function leavePuff(x, y, bounds, spriteWidth) {
     const noseX = Math.sin(carHeading);
     const noseY = -Math.cos(carHeading);
-    const tail = spriteWidth * scale * 0.29;
+    const tail = spriteWidth * 0.29;
     const puff = document.createElement('span');
     puff.className = 'garage-workshop__puff';
     puff.style.left = `${(x - noseX * tail) / bounds.width * 100}%`;
-    puff.style.top = `${(y - noseY * tail * 0.42 + spriteWidth * scale * 0.13) / bounds.height * 100}%`;
+    puff.style.top = `${(y - noseY * tail * 0.42 + spriteWidth * 0.13) / bounds.height * 100}%`;
     puff.style.setProperty('--puff-x', `${-noseX * 12}px`);
     puff.style.setProperty('--puff-y', `${-4 - noseY * 8}px`);
     puff.addEventListener('animationend', () => puff.remove(), { once: true });
@@ -153,11 +153,9 @@ window.mountGarage = function mountGarage(main) {
     const spriteWidth = car.offsetWidth;
     const startX = current.left + current.width / 2 - bounds.left;
     const startY = current.top + current.height / 2 - bounds.top;
-    const startScale = Number(car.style.getPropertyValue('--garage-car-scale')) || 1;
-    const scale = 0.56;
     const endX = target.left + target.width / 2 - bounds.left;
     const endY = Math.min(bounds.height * 0.75,
-      destinations.getBoundingClientRect().bottom - bounds.top + car.offsetHeight * scale / 2 + 12);
+      destinations.getBoundingClientRect().bottom - bounds.top + car.offsetHeight * 0.18 + 8);
     const turnSpace = Math.max(0, Math.min(72, (startY - endY) * 0.38));
     const bendX = startX + Math.sin(carHeading) * turnSpace;
     const bendY = startY - Math.cos(carHeading) * turnSpace;
@@ -168,6 +166,7 @@ window.mountGarage = function mountGarage(main) {
     let lastY = startY;
     let distance = 0;
     let nextPuff = 5;
+    const puffSpacing = Math.max(11, spriteWidth * 0.08);
     let lastPose;
     let lastFacing;
 
@@ -193,12 +192,10 @@ window.mountGarage = function mountGarage(main) {
       else if (dx || dy) carHeading = Math.atan2(dx, -dy);
       const pose = Math.round(Math.abs(carHeading) * spriteLastFrame / Math.PI);
       const facing = carHeading < 0 && pose > 0 && pose < spriteLastFrame ? -1 : 1;
-      const drawnScale = startScale + (scale - startScale) * t;
       const step = Math.hypot(x - lastX, y - lastY);
 
       car.style.setProperty('--garage-car-x', `${x / bounds.width * 100}%`);
       car.style.setProperty('--garage-car-y', `${y / bounds.height * 100}%`);
-      car.style.setProperty('--garage-car-scale', drawnScale);
       car.style.setProperty('--garage-car-frame', pose);
       car.style.setProperty('--garage-car-facing', facing);
       if (progress < 1 && step > 0) {
@@ -207,12 +204,12 @@ window.mountGarage = function mountGarage(main) {
         lastFacing = facing;
         car.classList.add('is-rolling');
         distance += step;
-        wheelSpin = (wheelSpin + step / Math.max(3, spriteWidth * drawnScale * 0.064)) % (Math.PI * 2);
+        wheelSpin = (wheelSpin + step / Math.max(3, spriteWidth * 0.064)) % (Math.PI * 2);
         car.style.setProperty('--garage-wheel-turn', `${wheelSpin * facing}rad`);
         car.style.setProperty('--garage-wheel-tread', `${distance % 4}px`);
         if (distance >= nextPuff) {
-          leavePuff(x, y, drawnScale, bounds, spriteWidth);
-          nextPuff = distance + Math.max(11, 22 * drawnScale);
+          leavePuff(x, y, bounds, spriteWidth);
+          nextPuff = distance + puffSpacing;
         }
         lastX = x;
         lastY = y;

@@ -94,9 +94,9 @@
   display: grid;
   grid-template-rows: auto 1fr;
   padding: clamp(0.22rem, 1.1vw, 0.65rem);
-  border: 1px solid #8d695d;
+  border: 1px solid var(--project-panel-border);
   border-radius: clamp(0.35rem, 1vw, 0.75rem);
-  background: #281e26;
+  background: var(--project-panel-fill);
   box-shadow: 0 0.3rem #211722, 0 -0.3rem #644449;
   color: #fff0d0;
   text-decoration: none;
@@ -108,7 +108,7 @@
   border-color: #f3b86f;
   outline: 2px solid #f3b86f;
   outline-offset: 2px;
-  background: #52383b;
+  background: var(--project-panel-active);
 }
 
 .garage-project img {
@@ -120,12 +120,18 @@
   object-fit: cover;
 }
 
-.garage-project span {
+.garage-project__label {
   align-self: center;
   padding: clamp(0.25rem, 1.15vw, 0.62rem) 0 0.1rem;
   font: 700 clamp(0.82rem, 2.25vw, 1.54rem)/1.04 var(--display);
   text-align: center;
   overflow-wrap: anywhere;
+}
+
+.garage-project__label .project-pixel {
+  width: 0.74em;
+  margin-inline-end: 0.32em;
+  vertical-align: 0.02em;
 }
 
 .garage-workshop__car {
@@ -135,8 +141,7 @@
   top: var(--garage-car-y, 80%);
   width: clamp(8rem, 29vw, 17.5rem);
   aspect-ratio: 4 / 3;
-  transform: translate(-50%, -50%) scale(var(--garage-car-scale, 1));
-  transform-origin: center;
+  transform: translate(-50%, -50%);
   pointer-events: none;
 }
 

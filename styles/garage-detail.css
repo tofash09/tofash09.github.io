@@ -1,6 +1,5 @@
 .garage-detail {
-  --detail-accent: #ffd365;
-  --detail-panel: #31191e;
+  --detail-accent: var(--project-panel-accent);
   --detail-floor: #26171c;
   position: fixed;
   inset: 0;
@@ -16,21 +15,6 @@
   border: 0;
   background: #1b1013;
   color: var(--ink);
-}
-
-.garage-detail[data-project="logic-gates"] {
-  --detail-accent: #ff9c8e;
-  --detail-panel: #351d23;
-}
-
-.garage-detail[data-project="hour-of-code"] {
-  --detail-accent: #ffc29b;
-  --detail-panel: #33211a;
-}
-
-.garage-detail[data-project="robotics"] {
-  --detail-accent: #ffda88;
-  --detail-panel: #2d2118;
 }
 
 .garage-detail::backdrop { background: #120a0e; }
@@ -82,7 +66,6 @@
 
 .garage-detail .garage-detail__content .project {
   grid-template-columns: minmax(0, 1fr);
-  background: var(--detail-panel);
 }
 
 .garage-detail .garage-detail__content .project__media {
