@@ -192,8 +192,10 @@
 
 .garage-workshop__wheel[data-tread]::before {
   border-radius: 0;
-  background: repeating-linear-gradient(0deg, transparent 0 2px, #896c64a6 2px 3px, #3327289e 3px 4px);
-  background-position-y: var(--garage-wheel-tread, 0px);
+  background: repeating-linear-gradient(0deg, #35282a 0 12%, #a07d70 12% 19%, #473439 19% 25%);
+  background-size: 100% 200%;
+  background-position-y: var(--garage-wheel-tread, 0%);
+  opacity: 0.9;
   transform: none;
 }
 
@@ -210,6 +212,10 @@
   background: #cfc3b5;
   clip-path: polygon(11% 25%, 34% 25%, 34% 0, 70% 0, 70% 23%, 88% 23%, 88% 41%, 100% 41%, 100% 77%, 79% 77%, 79% 100%, 22% 100%, 22% 82%, 0 82%, 0 45%, 11% 45%);
   opacity: 0;
+}
+
+.garage-workshop__puff--tire {
+  width: clamp(0.75rem, 2.3vw, 1.35rem);
 }
 
 @media (prefers-reduced-motion: no-preference) {

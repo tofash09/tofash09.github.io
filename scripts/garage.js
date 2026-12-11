@@ -76,8 +76,11 @@ window.mountGarage = function mountGarage(main) {
       const dx = pointer.x - (near.left + near.width / 2 + far.left + far.width / 2) / 2;
       const dy = pointer.y - (near.top + near.height / 2 + far.top + far.height / 2) / 2;
       const reach = Math.max(38, detailCar.clientWidth * 0.32, Math.hypot(dx, dy));
-      detailCar.style.setProperty('--garage-gaze-x', dx / reach);
-      detailCar.style.setProperty('--garage-gaze-y', dy / reach);
+      // Snap to the sprite grid. The narrow eye cutouts only allow one cell of travel.
+      const lookX = Math.abs(dx) > reach * 0.45 ? Math.sign(dx) : 0;
+      const lookY = !lookX && dy > reach * 0.68 ? 1 : 0;
+      detailCar.style.setProperty('--garage-gaze-x', lookX);
+      detailCar.style.setProperty('--garage-gaze-y', lookY);
     });
   }
 
@@ -143,15 +146,17 @@ window.mountGarage = function mountGarage(main) {
     }
   }
 
-  function leavePuff(x, y, bounds, spriteWidth) {
+  function leavePuff(x, y, bounds, spriteWidth, tire = 0) {
     const noseX = Math.sin(carHeading);
     const noseY = -Math.cos(carHeading);
     const tail = spriteWidth * 0.29;
     const puff = document.createElement('span');
     puff.className = 'garage-workshop__puff';
-    puff.style.left = `${(x - noseX * tail) / bounds.width * 100}%`;
-    puff.style.top = `${(y - noseY * tail * 0.42 + spriteWidth * 0.13) / bounds.height * 100}%`;
-    puff.style.setProperty('--puff-x', `${-noseX * 12}px`);
+    if (tire) puff.classList.add('garage-workshop__puff--tire');
+    const offset = tire * spriteWidth * 0.23;
+    puff.style.left = `${(x - noseX * tail - noseY * offset) / bounds.width * 100}%`;
+    puff.style.top = `${(y - noseY * tail * 0.42 + noseX * offset + spriteWidth * (tire ? 0.18 : 0.13)) / bounds.height * 100}%`;
+    puff.style.setProperty('--puff-x', `${-noseX * 12 + tire * 8}px`);
     puff.style.setProperty('--puff-y', `${-4 - noseY * 8}px`);
     puff.addEventListener('animationend', () => puff.remove(), { once: true });
     puff.addEventListener('animationcancel', () => puff.remove(), { once: true });
@@ -175,7 +180,8 @@ window.mountGarage = function mountGarage(main) {
     const startX = current.left + current.width / 2 - bounds.left;
     const startY = current.top + current.height / 2 - bounds.top;
     const endX = target.left + target.width / 2 - bounds.left;
-    const endY = Math.min(bounds.height * 0.75,
+    const straight = Math.abs(endX - startX) < spriteWidth * 0.12;
+    const endY = Math.min(bounds.height * (straight ? 0.69 : 0.75),
       destinations.getBoundingClientRect().bottom - bounds.top + car.offsetHeight * 0.18 + 8);
     const turnSpace = Math.max(0, Math.min(72, (startY - endY) * 0.38));
     const bendX = startX + Math.sin(carHeading) * turnSpace;
@@ -187,7 +193,7 @@ window.mountGarage = function mountGarage(main) {
     let lastY = startY;
     let distance = 0;
     let nextPuff = 5;
-    const puffSpacing = Math.max(11, spriteWidth * 0.08);
+    const puffSpacing = straight ? Math.max(7, spriteWidth * 0.036) : Math.max(11, spriteWidth * 0.08);
     let lastPose;
     let lastFacing;
 
@@ -227,9 +233,14 @@ window.mountGarage = function mountGarage(main) {
         distance += step;
         wheelSpin = (wheelSpin + step / Math.max(3, spriteWidth * 0.064)) % (Math.PI * 2);
         car.style.setProperty('--garage-wheel-turn', `${wheelSpin * facing}rad`);
-        car.style.setProperty('--garage-wheel-tread', `${distance % 4}px`);
+        car.style.setProperty('--garage-wheel-tread', `${wheelSpin / (Math.PI * 2) * 100}%`);
         if (distance >= nextPuff) {
-          leavePuff(x, y, bounds, spriteWidth);
+          if (straight) {
+            leavePuff(x, y, bounds, spriteWidth, -1);
+            leavePuff(x, y, bounds, spriteWidth, 1);
+          } else {
+            leavePuff(x, y, bounds, spriteWidth);
+          }
           nextPuff = distance + puffSpacing;
         }
         lastX = x;
