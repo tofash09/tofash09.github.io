@@ -272,6 +272,24 @@
   background: repeating-conic-gradient(var(--accent) 0% 25%, var(--bg) 0% 50%) 50% / 0.45rem 0.45rem;
 }
 
+@media (max-width: 26rem) and (max-height: 42rem) {
+  .is-driving .lab__route { padding-block-end: 0; }
+
+  .is-driving .lab__reward {
+    --card-reveal-offset: 0;
+    padding-inline-start: 0;
+    padding-block-start: 2.6rem;
+    padding-block-end: 0.3rem;
+  }
+
+  .is-driving .lab__pin--finish { top: 1.25rem; }
+
+  .is-driving .lab__reward .lab__card {
+    padding: 0.75rem 0.9rem;
+    line-height: 1.45;
+  }
+}
+
 .lab__finish-flag {
   position: absolute;
   inset: auto calc(100% + clamp(0.48rem, 2vw, 1.2rem)) -0.15rem auto;
@@ -366,7 +384,7 @@
   .is-driving .lab__station:not(.has-arrived) .lab__card:not(:focus-within),
   .is-driving .lab__reward:not(.has-arrived):not(:target) .lab__card {
     opacity: 0;
-    transform: translateY(0.7rem);
+    transform: translateY(var(--card-reveal-offset, 0.7rem));
     pointer-events: none;
   }
 

@@ -175,7 +175,11 @@ window.mountHomeLab = function mountHomeLab(main) {
     const finished = travelled >= geometry.travel - 1;
     const distance = (finished ? 1 : travelled / geometry.travel) * geometry.length;
     const point = drivePath.getPointAtLength(distance);
-    const camera = Math.min(geometry.maximumCamera, Math.max(0, point.y - geometry.windowHeight * 0.46));
+    const following = Math.min(geometry.maximumCamera, Math.max(0, point.y - geometry.windowHeight * 0.46));
+    const finalCheckpoint = geometry.checkpoints.at(-1);
+    const finishProgress = Math.max(0, (distance - finalCheckpoint) / (geometry.length - finalCheckpoint));
+    // Frame the bottom of the reward at the finish instead of centering the car.
+    const camera = following + (geometry.maximumCamera - following) * finishProgress ** 2;
 
     route.style.transform = `translateY(${-camera}px)`;
     const turning = updateSprite(distance, point, elapsed);
